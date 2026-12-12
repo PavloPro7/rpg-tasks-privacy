@@ -268,26 +268,47 @@ button:focus-visible,
   color: var(--text);
 }
 
-.button.store {
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 178px;
-  min-height: 58px;
-  padding: 8px 22px;
-  line-height: 1.15;
+.store-badges {
+  --badge-h: 54px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
 }
 
-.store-small {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  opacity: 0.78;
+.store-badges.center {
+  justify-content: center;
 }
 
-.store-big {
-  font-family: var(--display);
-  font-size: 1.18rem;
-  font-weight: 700;
+.store-badge {
+  display: block;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.store-badge:hover {
+  transform: translateY(-1px);
+}
+
+.store-badge img {
+  display: block;
+  width: auto;
+  max-width: none;
+}
+
+.badge-apple {
+  height: var(--badge-h);
+}
+
+/* Google's file is 646x250 with 41px of clear space built in around a
+   564x168 badge. Size and pull it so the visible badge matches Apple's. */
+.badge-google {
+  height: calc(var(--badge-h) * 250 / 168);
+  margin: calc(var(--badge-h) * -41 / 168);
 }
 
 /* ---------- Hero ---------- */
@@ -352,10 +373,18 @@ button:focus-visible,
   filter: blur(8px);
 }
 
+/* A plain phone frame drawn around a raw screenshot. To update the hero,
+   replace assets/img/screen-skills.webp and screen-flow.webp with new
+   screenshots; no image editing is needed. */
 .phone {
   position: absolute;
-  width: min(272px, 62%);
-  filter: drop-shadow(0 30px 40px rgba(4, 1, 10, 0.6));
+  width: min(264px, 60%);
+  border: 7px solid #0b0812;
+  border-radius: 38px;
+  background: #0b0812;
+  box-shadow:
+    0 0 0 1.5px #6b5a8f,
+    0 30px 50px rgba(4, 1, 10, 0.65);
 }
 
 .phone-front {
@@ -367,7 +396,7 @@ button:focus-visible,
 .phone-back {
   top: 48px;
   right: 36px;
-  width: min(236px, 54%);
+  width: min(230px, 52%);
   transform: rotate(7deg);
   opacity: 0.92;
 }
@@ -1310,7 +1339,8 @@ button:focus-visible,
   color: var(--muted);
 }
 
-.post-cta .button-row {
+.post-cta .store-badges {
+  --badge-h: 46px;
   margin-top: 0;
 }
 
@@ -1506,8 +1536,9 @@ button:focus-visible,
 }
 
 @media (max-width: 420px) {
-  .button.store {
-    flex: 1 1 100%;
+  .store-badges {
+    --badge-h: 48px;
+    gap: 12px;
   }
 
   .hero-art {
@@ -1526,12 +1557,14 @@ button:focus-visible,
   }
 
   .button,
-  .post-card {
+  .post-card,
+  .store-badge {
     transition: none;
   }
 
   .button:hover,
-  .post-card:hover {
+  .post-card:hover,
+  .store-badge:hover {
     transform: none;
   }
 }

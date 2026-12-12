@@ -22,7 +22,7 @@ Neither is better for everyone. **Choose Habitica if other people and collecting
 | If you stop | Skills slowly rust, and recover twice as fast | Missed Dailies cost your avatar health |
 | Playing with others | Optional weekly league by focus time (Premium) | Parties, shared quests and challenges |
 | Platforms | iPhone and Android | iPhone, Android and web |
-| Price | Free with ads and limits; Premium by subscription or one-time purchase | Core features free; optional subscription |
+| Price | Free with ads and limits; Premium by monthly or yearly subscription | Core features free; optional subscription |
 
 ## When does Habitica win?
 
@@ -50,7 +50,7 @@ Neither is better for everyone. **Choose Habitica if other people and collecting
 
 **Habitica:** free to use. Its optional subscription was listed at $4.99 a month or $47.99 a year on the US App Store in December 2026.
 
-**RPG Tasks:** free to use, with ads and limits on Flow sessions and active skills. Premium removes them and is sold as a monthly or yearly subscription or a one-time lifetime purchase. The app shows the price for your country before you buy.
+**RPG Tasks:** free to use, with ads and limits on Flow sessions and active skills. Premium removes them and is sold as a monthly or yearly subscription. The app shows the price for your country before you buy.
 
 ## Can you use both?
 

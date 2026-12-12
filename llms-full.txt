@@ -43,7 +43,7 @@ Contact: {{ site.email }}
 
 - Free: quests, projects, repeats, reminders, custom skills (a limited number active), a limited number of Flow sessions (rewarded ads can add more), stats, the activity calendar, Hero level. Shows ads.
 - Premium: unlimited Flow sessions, unlimited active skills, quest subtasks, skill vault and project vault, custom dashboard layout, the weekly league, no ads.
-- Premium is sold as a monthly or yearly subscription or a one-time lifetime purchase through the App Store or Google Play. Prices are shown in the app.
+- Premium is sold as a monthly or yearly subscription through the App Store or Google Play. Prices are shown in the app.
 
 ## Languages
 

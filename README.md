@@ -73,6 +73,19 @@ Notes:
 You can also add a post from the GitHub website or the GitHub mobile app:
 open `_posts/`, choose **Add file → Create new file**.
 
+## Hero screenshots and store badges
+
+- **Phone screens.** The two phones on the overview are plain app screenshots
+  with a frame drawn by CSS. To update them, save new screenshots over
+  `assets/img/screen-skills.webp` (front) and `assets/img/screen-flow.webp`
+  (back). Any tall phone screenshot works; about 560 px wide is enough.
+- **Store badges.** The App Store and Google Play badges are the official
+  artwork, loaded from Apple's and Google's servers (addresses in
+  `_config.yml`). Both companies require the badges to be used unchanged: do
+  not recolour, crop or restyle them. To host them yourself, download them
+  from Apple's App Store Marketing Tools and Google's Play badge generator,
+  put the files in `assets/img/` and change the two addresses in `_config.yml`.
+
 ## Being found (search engines and AI assistants)
 
 - **One sentence everywhere.** `one_liner` in `_config.yml` is the sentence

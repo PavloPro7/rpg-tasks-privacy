@@ -1,10 +1,18 @@
-<div class="button-row{% if include.center %} center{% endif %}">
-  <a class="button store" href="{{ site.app_store_url }}" rel="external">
-    <span class="store-small">Download on the</span>
-    <span class="store-big">App Store</span>
+{%- comment -%}
+  Official store badges, used unmodified as Apple and Google require.
+  The image addresses are in _config.yml (app_store_badge, play_store_badge).
+{%- endcomment -%}
+{%- assign apple_badge = site.app_store_badge -%}
+{%- assign apple_first = apple_badge | slice: 0 -%}
+{%- if apple_first == '/' %}{% assign apple_badge = apple_badge | relative_url %}{% endif -%}
+{%- assign google_badge = site.play_store_badge -%}
+{%- assign google_first = google_badge | slice: 0 -%}
+{%- if google_first == '/' %}{% assign google_badge = google_badge | relative_url %}{% endif -%}
+<div class="store-badges{% if include.center %} center{% endif %}">
+  <a class="store-badge" href="{{ site.app_store_url }}" rel="external">
+    <img class="badge-apple" src="{{ apple_badge }}" alt="Download on the App Store" width="120" height="40">
   </a>
-  <a class="button store" href="{{ site.play_store_url }}" rel="external">
-    <span class="store-small">Get it on</span>
-    <span class="store-big">Google Play</span>
+  <a class="store-badge" href="{{ site.play_store_url }}" rel="external">
+    <img class="badge-google" src="{{ google_badge }}" alt="Get it on Google Play" width="646" height="250">
   </a>
 </div>

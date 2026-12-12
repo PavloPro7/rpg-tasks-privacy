@@ -25,6 +25,12 @@ app_store_id: "6783837126"
 app_store_url: "https://apps.apple.com/app/rpg-tasks-focus-timer-xp/id6783837126"
 play_store_url: "https://play.google.com/store/apps/details?id=app.rpgtasks"
 
+# Official store badges, loaded from Apple's and Google's own servers.
+# To host them yourself, download both files into assets/img/ and write the
+# paths here instead, for example "/assets/img/app-store-badge.svg".
+app_store_badge: "https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
+play_store_badge: "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+
 # Search engine verification. Paste the code from Google Search Console
 # ("HTML tag" method) or Bing Webmaster Tools between the quotes; leave empty
 # to print nothing.
