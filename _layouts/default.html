@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- assign page_title = page.title | default: site.title -%}
+  {%- assign page_description = page.description | default: site.description | strip_html | strip_newlines -%}
+  {%- assign page_image = page.image | default: '/assets/img/social-preview.jpg' -%}
+  {%- assign canonical = page.url | replace: 'index.html', '' | absolute_url -%}
+  <title>{% if page.full_title %}{{ page.full_title }}{% elsif page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page_description | escape }}">
+  <meta name="theme-color" content="#0e0718">
+  <meta name="color-scheme" content="dark">
+  {%- if site.google_site_verification and site.google_site_verification != '' %}
+  <meta name="google-site-verification" content="{{ site.google_site_verification }}">
+  {%- endif %}
+  {%- if site.bing_site_verification and site.bing_site_verification != '' %}
+  <meta name="msvalidate.01" content="{{ site.bing_site_verification }}">
+  {%- endif %}
+  {%- if page.smart_banner != false %}
+  <meta name="apple-itunes-app" content="app-id={{ site.app_store_id }}">
+  {%- endif %}
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicon-32.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/img/icon-192.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }} blog" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/Outfit-Variable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/Inter-Variable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_description | escape }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ page_image | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RPG Tasks: turn your effort into levels">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- if page.layout == 'post' %}
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  {%- if page.last_modified_at %}
+  <meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}">
+  {%- endif %}
+  {%- endif %}
+  <link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}">
+</head>
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-shell">
+    {% include nav.html %}
+    {{ content }}
+    {% include footer.html %}
+  </div>
+</body>
+</html>

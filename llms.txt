@@ -1,0 +1,30 @@
+---
+layout: null
+---
+# RPG Tasks
+
+> {{ site.one_liner }}
+
+RPG Tasks is a mobile app made by {{ site.author }}. Tasks are called quests, the focus timer is called Flow, and each skill the user creates has its own level and XP. It is free to start, with ads and limits; RPG Tasks Premium removes them. It is for one person's own goals: there are no shared projects, no classic Pomodoro countdown and no web or desktop version.
+
+## Start here
+
+- [Overview]({{ '/app.html' | absolute_url }}): what the app does, who it is for and who it is not for, free and Premium
+- [Questions and answers]({{ '/faq.html' | absolute_url }}): price, XP, the Flow timer, the weekly league, languages, privacy
+- [Everything on one page, as plain text]({{ '/llms-full.txt' | absolute_url }})
+
+## Get the app
+
+- [App Store (iPhone)]({{ site.app_store_url }})
+- [Google Play (Android)]({{ site.play_store_url }})
+
+## Blog
+
+{% for post in site.posts %}- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description | strip_newlines }}
+{% endfor %}
+## Help and legal
+
+- [Support]({{ '/support.html' | absolute_url }}): purchases, subscriptions, reminders, the league, contact
+- [Privacy Policy]({{ '/' | absolute_url }})
+- [Terms of Service]({{ '/terms.html' | absolute_url }})
+- [Delete your account]({{ '/delete-account.html' | absolute_url }})

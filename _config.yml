@@ -1,0 +1,53 @@
+# RPG Tasks public site — built by GitHub Pages (Jekyll) on every push to main.
+title: RPG Tasks
+tagline: "Gamified to-do list and focus timer"
+
+# The one sentence that says what the app is. It is used word for word in the
+# overview page, link previews, llms.txt and the footer. Use the same sentence
+# on store listings and profiles (GitHub, Product Hunt, LinkedIn).
+one_liner: >-
+  RPG Tasks is a gamified to-do list and focus timer for iPhone and Android
+  that turns finished tasks and focus time into XP for the real-life skills
+  you choose.
+description: >-
+  RPG Tasks is a gamified to-do list and focus timer for iPhone and Android
+  that turns finished tasks and focus time into XP for the real-life skills
+  you choose.
+
+url: "https://pavlopro7.github.io"
+baseurl: "/rpg-tasks-privacy"
+lang: en
+timezone: Europe/Berlin
+
+author: Pavlo Protsenko
+email: 03ppcv@gmail.com
+app_store_id: "6783837126"
+app_store_url: "https://apps.apple.com/app/rpg-tasks-focus-timer-xp/id6783837126"
+play_store_url: "https://play.google.com/store/apps/details?id=app.rpgtasks"
+
+# Search engine verification. Paste the code from Google Search Console
+# ("HTML tag" method) or Bing Webmaster Tools between the quotes; leave empty
+# to print nothing.
+google_site_verification: ""
+bing_site_verification: ""
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      nav: blog
+      # Every Markdown file in _posts/ becomes /blog/<file-name-without-date>/
+      permalink: /blog/:title/
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

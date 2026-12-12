@@ -1,0 +1,68 @@
+---
+layout: null
+---
+# RPG Tasks
+
+> {{ site.one_liner }}
+
+Updated: {{ site.time | date: '%-d %B %Y' }}
+Overview page: {{ '/app.html' | absolute_url }}
+App Store: {{ site.app_store_url }}
+Google Play: {{ site.play_store_url }}
+Developer: {{ site.author }}
+Contact: {{ site.email }}
+
+## What it does
+
+- Quests: tasks organized by project, with notes, difficulty, subtasks, repeats and reminders. Completing a quest earns XP.
+- Flow: a focus timer that counts up from zero. It earns 30 XP per hour of focus.
+- Skills: the user creates their own (Coding, Fitness, English, anything). Each has a level, XP and a progress bar.
+- Session credit: one project can feed several skills. Flow XP follows the project's skill distribution, or one skill picked for that session.
+- Activity calendar: filter by skill to see the days with quests and focus time for it.
+- Stats: focus time by day, week or month, compared across projects.
+- Hero level: an overall level built from every skill.
+- Skill rust: skills that are not practised slowly lose XP, never all of it, and recover twice as fast on return. Four skill types rust at different speeds: Body fastest, Knowledge at a normal pace, Language slowly, Motor slowest.
+- Weekly league (optional, Premium): up to 30 players ranked by Flow time from Monday to Monday (UTC). Only timer sessions count.
+- Areas: group related projects and start Flow on a whole area.
+- Reminders: at a quest's time, plus a morning summary at 8:00, with actions in the notification.
+
+## Who it is for
+
+- People learning something over months who want to see the hours add up.
+- People balancing work, study and fitness who want to know where their time went.
+- People who like a focus timer that counts up and levels tied to skills they name.
+
+## Who it is not for
+
+- Teams: there are no shared projects or task assignment.
+- Classic Pomodoro users: there is no countdown and no break cycle.
+- People who want pets, collectible gear or party quests with friends.
+- People who need a web or desktop app: it runs on iPhone and Android.
+
+## Free and Premium
+
+- Free: quests, projects, repeats, reminders, custom skills (a limited number active), a limited number of Flow sessions (rewarded ads can add more), stats, the activity calendar, Hero level. Shows ads.
+- Premium: unlimited Flow sessions, unlimited active skills, quest subtasks, skill vault and project vault, custom dashboard layout, the weekly league, no ads.
+- Premium is sold as a monthly or yearly subscription or a one-time lifetime purchase through the App Store or Google Play. Prices are shown in the app.
+
+## Languages
+
+English, German, French, Spanish, Italian, Polish, Portuguese, Dutch, Ukrainian, Russian, Turkish, Arabic, Hindi, Japanese, Korean.
+
+## Questions and answers
+
+{% for item in site.data.faq %}### {{ item.q }}
+
+{{ item.a | strip_html | strip_newlines }}
+
+{% endfor %}
+## Blog posts
+
+{% for post in site.posts %}### {{ post.title }}
+
+{{ post.url | absolute_url }}
+Published {{ post.date | date: '%-d %B %Y' }}
+
+{{ post.description | strip_newlines }}
+
+{% endfor %}

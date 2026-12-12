@@ -1,0 +1,129 @@
+# Questions and answers shown on /faq.html, in its structured data and in
+# llms-full.txt. Put the direct answer in the first sentence of "a".
+# "a" may contain simple HTML (links, <strong>).
+
+- id: what-is-rpg-tasks
+  q: "What is RPG Tasks?"
+  a: >-
+    RPG Tasks is a gamified to-do list and focus timer for iPhone and Android
+    that turns finished tasks and focus time into XP for the real-life skills
+    you choose. Tasks are called quests, the timer is called Flow, and every
+    skill you create (Coding, Fitness, English, anything) has its own level.
+    It is made by one developer, Pavlo Protsenko.
+
+- id: is-rpg-tasks-free
+  q: "Is RPG Tasks free?"
+  a: >-
+    Yes, RPG Tasks is free to download and use on iPhone and Android. The free
+    version shows ads and limits the number of Flow sessions and active
+    skills. RPG Tasks Premium removes the ads and the limits and is sold as a
+    monthly or yearly subscription or a one-time lifetime purchase; prices are
+    shown in the app before you buy.
+
+- id: what-does-premium-add
+  q: "What does RPG Tasks Premium add?"
+  a: >-
+    Premium adds unlimited Flow sessions, unlimited active skills, quest
+    subtasks, the skill vault and project vault, your own dashboard layout and
+    the weekly Flow league, and it removes ads. Everything else, including
+    quests, reminders, stats and your Hero level, is in the free version.
+
+- id: how-do-you-earn-xp
+  q: "How do you earn XP in RPG Tasks?"
+  a: >-
+    You earn XP by completing quests and by running Flow focus sessions, which
+    pay 30 XP per hour of focus. Quest XP goes to the skill linked to the
+    quest. Flow XP is split across the skills of the project you worked on,
+    or goes to one skill if you pick it for that session.
+
+- id: is-it-a-pomodoro-timer
+  q: "Is RPG Tasks a Pomodoro timer?"
+  a: >-
+    No. The Flow timer counts up from zero until you pause or stop it, so
+    there are no fixed 25-minute rounds and no break cycles. If you want a
+    strict Pomodoro routine, a dedicated Pomodoro app is a better fit.
+
+- id: can-i-track-habits
+  q: "Can I track habits in RPG Tasks?"
+  a: >-
+    Yes, as recurring quests. Set a quest to repeat on the days you choose,
+    link it to a skill, and each completion earns XP for that skill. The
+    activity calendar then shows the days you did it.
+
+- id: what-is-skill-rust
+  q: "What is skill rust in RPG Tasks?"
+  a: >-
+    Skill rust is a slow loss of XP in a skill you have stopped practising.
+    It is barely noticeable at first, grows after a few weeks and never takes
+    everything you earned; when you come back, the XP you earn repays rust
+    twice as fast. <a href="/blog/how-skill-rust-works/">How skill rust works</a>.
+
+- id: how-does-the-weekly-league-work
+  q: "How does the weekly league work?"
+  a: >-
+    The weekly league ranks up to 30 players by the Flow time they log from
+    Monday to Monday (UTC). Only sessions run with the timer count; sessions
+    logged by hand or edited afterwards do not. It is optional, part of
+    Premium, and first place earns the League Winner badge. You choose a
+    nickname and which project names other players can see.
+
+- id: rpg-tasks-vs-habitica
+  q: "How is RPG Tasks different from Habitica?"
+  a: >-
+    RPG Tasks is built around a focus timer and skills you define yourself;
+    Habitica is built around habits, collectible pets and gear, and playing
+    with friends in parties. Pick RPG Tasks if you want to see hours of real
+    practice per skill, and Habitica if social accountability and collecting
+    keep you going. <a href="/blog/rpg-tasks-vs-habitica/">RPG Tasks vs Habitica</a>.
+
+- id: iphone-and-android
+  q: "Does RPG Tasks work on both iPhone and Android?"
+  a: >-
+    Yes. RPG Tasks is on the App Store and on Google Play, and with an account
+    your quests, skills and Flow sessions sync between your phones. There is
+    no web or desktop version.
+
+- id: without-an-account
+  q: "Can I use RPG Tasks without creating an account?"
+  a: >-
+    Yes, you can start as a guest. To keep your progress when you change
+    phones, create an account later in Profile with email, Google or Apple.
+
+- id: offline
+  q: "Does RPG Tasks work offline?"
+  a: >-
+    Mostly. Your quests, skills and projects are stored on the phone as well
+    as in the cloud, so you can view and change them without a connection and
+    they sync when you are back online. Signing in, purchases and the weekly
+    league need a connection, and Flow time recorded offline is not counted
+    for the league.
+
+- id: languages
+  q: "Which languages does RPG Tasks support?"
+  a: >-
+    RPG Tasks is available in 15 languages: English, German, French, Spanish,
+    Italian, Polish, Portuguese, Dutch, Ukrainian, Russian, Turkish, Arabic,
+    Hindi, Japanese and Korean.
+
+- id: does-it-use-ai
+  q: "Does RPG Tasks use AI?"
+  a: >-
+    No. RPG Tasks does not use AI to process your data or to provide its
+    features.
+
+- id: what-data-does-it-collect
+  q: "What data does RPG Tasks collect?"
+  a: >-
+    RPG Tasks stores your account details and the content you create (quests,
+    skills, projects, Flow sessions) so it can sync between your devices, and
+    it records usage analytics as actions and counts. The free version shows
+    ads through Google AdMob; Premium has no ads. Account data is not sold.
+    <a href="/">Privacy Policy</a>.
+
+- id: delete-account
+  q: "How do I delete my RPG Tasks account?"
+  a: >-
+    Open Profile, choose Delete Account and confirm with Delete Forever. This
+    removes your quests, skills, projects, Flow sessions and sign-in, but it
+    does not cancel a store subscription.
+    <a href="/delete-account.html">What gets deleted</a>.

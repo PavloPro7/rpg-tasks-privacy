@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="footer-brand">
+    <a class="brand" href="{{ '/app.html' | relative_url }}">
+      <img class="brand-mark" src="{{ '/assets/img/logo.webp' | relative_url }}" alt="" width="36" height="36" loading="lazy">
+      RPG Tasks
+    </a>
+    <p>{{ site.one_liner }}</p>
+  </div>
+  <div class="footer-col">
+    <h2>App</h2>
+    <a href="{{ '/app.html' | relative_url }}">Overview</a>
+    <a href="{{ site.app_store_url }}" rel="external">App Store</a>
+    <a href="{{ site.play_store_url }}" rel="external">Google Play</a>
+  </div>
+  <div class="footer-col">
+    <h2>Read</h2>
+    <a href="{{ '/blog/' | relative_url }}">Blog</a>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+  </div>
+  <div class="footer-col">
+    <h2>Help and legal</h2>
+    <a href="{{ '/faq.html' | relative_url }}">Questions and answers</a>
+    <a href="{{ '/support.html' | relative_url }}">Support</a>
+    <a href="{{ '/' | relative_url }}">Privacy Policy</a>
+    <a href="{{ '/terms.html' | relative_url }}">Terms of Service</a>
+    <a href="{{ '/delete-account.html' | relative_url }}">Delete your account</a>
+  </div>
+  <p class="footer-note">© {{ site.time | date: '%Y' }} {{ site.author }}. Apple and App Store are trademarks of Apple Inc. Google Play is a trademark of Google LLC.</p>
+</footer>

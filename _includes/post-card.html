@@ -1,0 +1,12 @@
+{%- assign p = include.post -%}
+{%- assign words = p.content | strip_html | number_of_words -%}
+<article class="post-card{% if include.featured %} featured{% endif %}">
+  <div class="post-meta">
+    {%- if p.tag %}<span class="tag">{{ p.tag }}</span>{% endif -%}
+    <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%-d %B %Y' }}</time>
+    <span>{{ words | divided_by: 200 | plus: 1 }} min read</span>
+  </div>
+  <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+  <p>{{ p.description | default: p.excerpt | strip_html | truncate: 190 }}</p>
+  <a class="read-more" href="{{ p.url | relative_url }}" aria-label="Read: {{ p.title | escape }}">Read the post →</a>
+</article>

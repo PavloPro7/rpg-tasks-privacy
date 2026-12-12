@@ -1,0 +1,48 @@
+---
+layout: default
+nav: support
+title: Questions and answers
+full_title: "RPG Tasks FAQ: price, XP, Flow timer, league and privacy"
+description: "Short, direct answers about RPG Tasks: what it is, what it costs, how XP and the Flow timer work, how it compares with Habitica, and how your data is handled."
+updated: 2026-12-12
+---
+<main id="main">
+  <header class="page-hero">
+    <div class="eyebrow">Questions and answers</div>
+    <h1>RPG Tasks, in plain answers</h1>
+    <p class="lead">Each answer starts with the short version. For problems with the app itself, see <a href="{{ '/support.html' | relative_url }}">Support</a>.</p>
+  </header>
+
+  <div class="faq-list">
+    {% for item in site.data.faq %}
+    <section id="{{ item.id }}">
+      <h2>{{ item.q }}</h2>
+      <p>{{ item.a | replace: 'href="/', 'href="BASEURL/' | replace: 'BASEURL', site.baseurl }}</p>
+    </section>
+    {% endfor %}
+  </div>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Still deciding? Try it.</h2>
+    <p>RPG Tasks is free to start on iPhone and Android.</p>
+    {% include store-buttons.html center=true %}
+  </section>
+
+  <p class="page-updated">Page updated <time datetime="{{ page.updated | date: '%Y-%m-%d' }}">{{ page.updated | date: '%-d %B %Y' }}</time>.</p>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for item in site.data.faq %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | jsonify }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | strip_html | strip_newlines | jsonify }} }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>

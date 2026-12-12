@@ -1,0 +1,62 @@
+---
+layout: default
+nav: blog
+title: Blog
+description: "The RPG Tasks blog: how the app works, what’s new, and ideas for turning real work into progress you can see."
+---
+<main id="main">
+  <header class="page-hero">
+    <div class="eyebrow">RPG Tasks blog</div>
+    <h1>Notes from the quest log</h1>
+    <p class="lead">How the app works, what’s new, and ideas for turning real work into progress you can see.</p>
+  </header>
+
+  <div class="blog-layout">
+    <div class="post-list">
+      {% for post in site.posts %}
+        {% if forloop.first %}
+          {% include post-card.html post=post featured=true %}
+        {% else %}
+          {% include post-card.html post=post %}
+        {% endif %}
+      {% else %}
+        <p class="empty">The first post is on its way.</p>
+      {% endfor %}
+    </div>
+
+    <aside class="blog-side" aria-label="About this blog">
+      <section class="side-card side-app">
+        <img src="{{ '/assets/img/logo.webp' | relative_url }}" alt="" width="56" height="56">
+        <h2>RPG Tasks</h2>
+        <p>{{ site.one_liner }}</p>
+        <a class="button" href="{{ '/app.html' | relative_url }}">See the app</a>
+        <p class="side-stores"><a href="{{ site.app_store_url }}" rel="external">App Store</a> · <a href="{{ site.play_store_url }}" rel="external">Google Play</a></p>
+      </section>
+
+      {% assign tags = site.posts | map: 'tag' | compact | uniq | sort %}
+      {% if tags.size > 0 %}
+      <section class="side-card">
+        <h2>Topics</h2>
+        <ul class="tag-list">
+          {% for tag in tags %}{% if tag %}
+          {% assign tagged = site.posts | where: 'tag', tag %}
+          <li><span class="tag">{{ tag }}</span> <span class="count">{{ tagged.size }}</span></li>
+          {% endif %}{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section class="side-card">
+        <h2>Follow along</h2>
+        <p>New posts appear in the feed as soon as they are published.</p>
+        <p><a href="{{ '/feed.xml' | relative_url }}">Subscribe by RSS →</a></p>
+      </section>
+
+      <section class="side-card">
+        <h2>Need help?</h2>
+        <p>Answers to common questions and a way to reach the developer.</p>
+        <p><a href="{{ '/support.html' | relative_url }}">Open Support →</a></p>
+      </section>
+    </aside>
+  </div>
+</main>
