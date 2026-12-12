@@ -9,7 +9,7 @@ RPG Tasks is a mobile app made by {{ site.author }}. Tasks are called quests, th
 
 ## Start here
 
-- [Overview]({{ '/app.html' | absolute_url }}): what the app does, who it is for and who it is not for, free and Premium
+- [Overview]({{ '/' | absolute_url }}): what the app does, who it is for and who it is not for, free and Premium
 - [Questions and answers]({{ '/faq.html' | absolute_url }}): price, XP, the Flow timer, the weekly league, languages, privacy
 - [Everything on one page, as plain text]({{ '/llms-full.txt' | absolute_url }})
 
@@ -25,6 +25,6 @@ RPG Tasks is a mobile app made by {{ site.author }}. Tasks are called quests, th
 ## Help and legal
 
 - [Support]({{ '/support.html' | absolute_url }}): purchases, subscriptions, reminders, the league, contact
-- [Privacy Policy]({{ '/' | absolute_url }})
+- [Privacy Policy]({{ '/privacy.html' | absolute_url }})
 - [Terms of Service]({{ '/terms.html' | absolute_url }})
 - [Delete your account]({{ '/delete-account.html' | absolute_url }})

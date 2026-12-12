@@ -1,13 +1,13 @@
 <nav class="site-nav" aria-label="Main navigation">
-  <a class="brand" href="{{ '/app.html' | relative_url }}">
+  <a class="brand" href="{{ '/' | relative_url }}">
     <img class="brand-mark" src="{{ '/assets/img/logo.webp' | relative_url }}" alt="" width="44" height="44">
     RPG Tasks
   </a>
   <ul class="nav-links">
-    <li><a href="{{ '/app.html' | relative_url }}"{% if page.nav == 'overview' %} aria-current="page"{% endif %}>Overview</a></li>
+    <li><a href="{{ '/' | relative_url }}"{% if page.nav == 'overview' %} aria-current="page"{% endif %}>Overview</a></li>
     <li><a href="{{ '/blog/' | relative_url }}"{% if page.nav == 'blog' %} aria-current="page"{% endif %}>Blog</a></li>
     <li><a href="{{ '/support.html' | relative_url }}"{% if page.nav == 'support' %} aria-current="page"{% endif %}>Support</a></li>
-    <li><a href="{{ '/' | relative_url }}"{% if page.nav == 'privacy' %} aria-current="page"{% endif %}>Privacy</a></li>
+    <li><a href="{{ '/privacy.html' | relative_url }}"{% if page.nav == 'privacy' %} aria-current="page"{% endif %}>Privacy</a></li>
     <li><a href="{{ '/terms.html' | relative_url }}"{% if page.nav == 'terms' %} aria-current="page"{% endif %}>Terms</a></li>
   </ul>
 </nav>

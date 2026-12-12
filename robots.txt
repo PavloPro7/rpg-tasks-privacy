@@ -2,9 +2,6 @@
 layout: null
 ---
 # Search engines and AI assistants are welcome to read this site.
-# Note: crawlers only read robots.txt at the root of a host. While this site
-# lives at pavlopro7.github.io/rpg-tasks-privacy/ this file is not consulted
-# (and nothing is blocked). It takes effect if the site moves to its own domain.
 
 User-agent: *
 Allow: /

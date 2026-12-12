@@ -1,156 +1,306 @@
 ---
 layout: default
-nav: privacy
-title: Privacy Policy
-description: "Privacy Policy for the RPG Tasks app: what information is processed, which services are involved, how advertising and purchases work, and how to delete your data."
-smart_banner: false
+nav: overview
+full_title: "RPG Tasks: Gamified To-Do List and Focus Timer with Skill XP"
+updated: 2026-12-12
 ---
-<main id="main" class="legal-shell">
-  <header>
-    <div class="eyebrow">RPG Tasks · Legal</div>
-    <h1>Privacy Policy</h1>
-    <p class="summary">Your quests, skills and focus sessions are stored with your account so they sync between your devices. Account data is not sold. The free version shows ads; Premium does not. You can delete your account and its data in the app at any time.</p>
-    <p class="meta"><strong>Effective:</strong> 12 December 2026</p>
-    <nav class="toc" aria-label="On this page">
-      <a href="#collection">Information we process</a>
-      <a href="#purposes">Why we use it</a>
-      <a href="#third-party">Service providers</a>
-      <a href="#advertising">Advertising</a>
-      <a href="#purchases">Purchases</a>
-      <a href="#retention">Storage and retention</a>
-      <a href="#delete-data">Delete your data</a>
-      <a href="#your-rights">Your rights</a>
-      <a href="#children">Children</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<main id="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Gamified to-do list and focus timer</div>
+      <h1>Turn real effort into <span class="accent">levels</span>.</h1>
+      <p class="lead">{{ site.one_liner }} Study English, finish a workout, build your next project, then look back at the effort behind each skill.</p>
+      {% include store-buttons.html %}
+      <ul class="hero-facts">
+        <li>Free to start</li>
+        <li>iPhone and Android</li>
+        <li>15 languages</li>
+      </ul>
+    </div>
 
-  <section id="scope">
-    <h2>Who this policy covers</h2>
-    <p>This privacy policy applies to the RPG Tasks app for mobile devices (the "Application"), created by Pavlo Protsenko (the "Service Provider", "we") as a Freemium service. It explains how information is handled when you create an account, add quests, skills and projects, use the Flow timer, join the weekly league, see ads or buy Premium. This service is intended for use "AS IS".</p>
+    <div class="hero-art" aria-hidden="true">
+      <img class="phone phone-back" src="{{ '/assets/img/screen-flow.webp' | relative_url }}" alt="" width="560" height="1257">
+      <img class="phone phone-front" src="{{ '/assets/img/screen-skills.webp' | relative_url }}" alt="" width="560" height="1257">
+    </div>
   </section>
 
-  <section id="collection">
-    <h2>Information we process</h2>
-    <ul>
-      <li><strong>Account data:</strong> how you sign in (email and password, Google, Apple, or as a guest), your email address if you sign in with one, an account identifier and the date the account was created. Firebase Authentication handles sign-in credentials; the Application does not store your plain-text password. If you sign in with Google, we receive your name, email address and the address of your profile picture. If you sign in with Apple, we receive your email address (or Apple's private relay address) and your name, if you choose to share them. A guest account has no email address.</li>
-      <li><strong>Profile data:</strong> the name and age you enter, the avatar you choose and, if you answer the question, where you heard about the Application. That answer is also sent to our analytics and subscription providers.</li>
-      <li><strong>Content you create:</strong> quests with their notes, subtasks, difficulty, dates, repeats and reminders; pictures you attach to quests; lists; skills; projects and areas; Flow sessions (when, how long, and for which project and skill); and your XP and level history. This content is stored with your account so that it syncs between your devices.</li>
-      <li><strong>Weekly league data:</strong> only if you join the optional weekly league, which is part of Premium: your nickname, your built-in avatar, your hero level, your Flow time for the week (in total and per project) and the names of the projects you choose to show. The other players in your league group, up to 30 people, can see this. Projects you hide appear to them as "Private project", and a profile photo is never shared. If you report a player, the report is stored for review: who sent it, who it is about, the reason and the reported nickname.</li>
-      <li><strong>Purchase data:</strong> an app-specific user identifier, your purchase history and your Premium status, processed by RevenueCat and by the store you bought from. We do not receive or store your payment card details.</li>
-      <li><strong>Usage data:</strong> actions you take in the Application, such as finishing setup, creating or completing a quest, starting or stopping Flow, opening the Premium screen or watching a rewarded ad, linked to your account identifier. These events are built from counts, durations and yes/no values (for example, whether a quest had notes). They are not designed to carry the text of your quests or notes, or your pictures.</li>
-      <li><strong>Technical data:</strong> our providers may process your device's Internet Protocol address (IP address), device model, operating system and app version, language, an approximate region derived from your IP address, and device or installation identifiers needed to operate, measure and protect their services.</li>
-      <li><strong>Advertising data:</strong> in the free version, a device advertising identifier (Advertising ID) where your device makes it available, IP address, approximate (coarse) location, your interactions with ads, diagnostics and your consent choices (see "Advertising" below).</li>
-      <li><strong>Data kept on your device:</strong> settings, timer state and counters for free features. Reminders are scheduled on your device. Home-screen widgets and Live Activities show your quests and Flow session from data that is already on your device.</li>
-    </ul>
-    <p>The Application does not gather precise location information from your mobile device, does not access your contacts and does not record audio. When you attach a picture to a quest, the system photo picker gives the Application only the picture you choose.</p>
-    <p>The Application does not use Artificial Intelligence (AI) technologies to process your data or provide features.</p>
+  <section class="loop" aria-labelledby="loop-title">
+    <h2 id="loop-title" class="visually-hidden">How it works</h2>
+    <ol class="loop-steps">
+      <li>
+        <span class="step-index">1</span>
+        <div>
+          <h3>Do the work</h3>
+          <p>Complete a quest, or start Flow and focus for as long as you need.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-index">2</span>
+        <div>
+          <h3>Earn skill XP</h3>
+          <p>The XP goes to the skill you actually used: Coding, Fitness, English, or one you made up.</p>
+        </div>
+      </li>
+      <li>
+        <span class="step-index">3</span>
+        <div>
+          <h3>Level up</h3>
+          <p>Skills gain levels, your Hero level grows, and the record of your effort stays with you.</p>
+        </div>
+      </li>
+    </ol>
   </section>
 
-  <section id="purposes">
-    <h2>Why we use information</h2>
-    <ul>
-      <li>To provide the Application's features and keep your content in sync between your devices.</li>
-      <li>To sign you in and keep your account secure, including email verification and password reset messages.</li>
-      <li>To run the weekly league: show the board to its players, handle reports and blocks, and prevent cheating.</li>
-      <li>To provide Premium and restore your purchases.</li>
-      <li>To show ads in the free version and to limit how often they appear.</li>
-      <li>To understand how features are used, find and fix problems, and improve the Application.</li>
-      <li>To reply to your requests and send you important information and required notices.</li>
-      <li>To comply with legal obligations.</li>
-    </ul>
-    <p>Account data (such as name, email, and user ID) is processed to provide the Application's features and is not sold.</p>
-  </section>
+  <section class="section" aria-labelledby="features-title">
+    <div class="section-heading">
+      <div class="eyebrow">What you can do</div>
+      <h2 id="features-title">A focus timer, a quest log and a skill sheet in one app</h2>
+      <p>Everything you finish and every minute you focus is tied to a skill, so progress is something you can open and read.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card accent-violet">
+        <span class="feature-index">01</span>
+        <h3>Give each session the right credit</h3>
+        <p>One project can involve different skills. Building an app today? Choose Coding for your focus session. Writing its launch page tomorrow? Choose Marketing and keep the same project. The XP goes where it belongs.</p>
+      </article>
+      <article class="feature-card accent-pink">
+        <span class="feature-index">02</span>
+        <h3>Focus at your own pace</h3>
+        <p>Flow counts up from zero, so you don’t have to decide how long you’ll work before you begin. Pick a project, start the timer, and pause or stop when you need to. On supported iPhones the session follows you to the Lock Screen and Dynamic Island.</p>
+      </article>
+      <article class="feature-card accent-gold">
+        <span class="feature-index">03</span>
+        <h3>Turn tasks into quests</h3>
+        <p>Organize quests by project, add notes, choose a difficulty and set recurring tasks for the routines you want to build. Break larger quests into subtasks and earn XP as you complete them.</p>
+      </article>
+      <article class="feature-card accent-blue">
+        <span class="feature-index">04</span>
+        <h3>Build your own skills</h3>
+        <p>Choose what matters to you. Each skill has its own level, XP and progress bar, and its details show the quests and focus time that built it.</p>
+      </article>
+      <article class="feature-card accent-teal">
+        <span class="feature-index">05</span>
+        <h3>See when you showed up</h3>
+        <p>Filter the activity calendar by skill to review the quests and focus time linked to it. Keeping up with fitness? Select Fitness. Reviewing your study routine? Switch to English and tap a day.</p>
+      </article>
+      <article class="feature-card accent-orange">
+        <span class="feature-index">06</span>
+        <h3>Understand where your time goes</h3>
+        <p>Review focus activity by day, week or month. Compare time spent across projects and see which goals actually received your attention.</p>
+      </article>
+    </div>
 
-  <section id="third-party">
-    <h2>Service providers</h2>
-    <p>The Service Provider works with third-party services that help operate, improve, and monetize the Application. Some information, including advertising identifiers, device data, and usage data, is transferred to these advertising and analytics partners as described in this policy. These services have their own Privacy Policies about handling data:</p>
-    <ul>
-      <li><strong>Google Firebase</strong> (Authentication and Cloud Firestore): sign-in, and storage of your account data and the content you create. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase privacy information</a></li>
-      <li><strong>Google AdMob</strong> and Google Play Services: advertising in the free version. <a href="https://support.google.com/admob/answer/6128543?hl=en" target="_blank" rel="noopener noreferrer">AdMob</a>, <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from apps that use its services</a>, <a href="https://www.google.com/policies/privacy/" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
-      <li><strong>Amplitude:</strong> product analytics (the usage data described above). Amplitude receives this data on servers in the United States. <a href="https://amplitude.com/privacy" target="_blank" rel="noopener noreferrer">Amplitude Privacy Notice</a></li>
-      <li><strong>RevenueCat:</strong> subscription and purchase management. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">RevenueCat Privacy Policy</a></li>
-      <li><strong>Apple App Store and Google Play:</strong> payments, subscriptions and refunds. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a></li>
-      <li><strong>Sign in with Google and Sign in with Apple:</strong> only if you choose to sign in with them.</li>
-    </ul>
-    <p>These providers may process data in the United States and in other countries where they operate.</p>
-  </section>
-
-  <section id="advertising">
-    <h2>Advertising</h2>
-    <p>The free version of the Application uses AdMob, provided by Google, to display advertisements: banners, full-screen ads and rewarded ads. Rewarded ads are optional: you choose to watch one to earn an extra Flow session. To serve and measure ads, AdMob and its advertising partners may collect and process your device's advertising identifier (Advertising ID), IP address, approximate (coarse) location, and information about your interactions with ads. This data may be used to deliver personalized advertising.</p>
-    <p>If you are located in the European Economic Area, the United Kingdom, or Switzerland, the Application presents a consent message that lets you accept or decline the use of your data for personalized advertising before ads are shown. To change or withdraw your choice later, use the device settings described below.</p>
-    <p>You can limit or reset your Advertising ID, or opt out of personalized advertising, through your device settings (on Android: Settings → Google → Ads, or Settings → Privacy → Ads; on iPhone: Settings → Privacy &amp; Security → Tracking). On iPhone, the Application does not ask for permission to track you across apps and websites owned by other companies. Premium subscribers do not see advertisements.</p>
-  </section>
-
-  <section id="purchases">
-    <h2>Purchases and Subscriptions</h2>
-    <p>The Application offers optional Premium subscriptions (monthly or yearly) and, where available, a one-time lifetime purchase. Payments are processed by the Apple App Store or Google Play, depending on your device; the Service Provider does not receive or store your payment card details. The Service Provider uses RevenueCat to manage subscriptions and entitlements, which may process your purchase history and an app-specific user identifier for this purpose.</p>
-  </section>
-
-  <section id="disclosure">
-    <h2>Disclosure</h2>
-    <p>The Service Provider may disclose User Provided and Automatically Collected Information:</p>
-    <ul>
-      <li>as required by law, such as to comply with a subpoena, or similar legal process;</li>
-      <li>when they believe in good faith that disclosure is necessary to protect their rights, protect your safety or the safety of others, investigate fraud, or respond to a government request;</li>
-      <li>with their trusted service providers who work on their behalf, do not have an independent use of the information disclosed to them, and have agreed to adhere to the rules set forth in this privacy statement.</li>
-    </ul>
-  </section>
-
-  <section id="retention">
-    <h2>Storage and retention</h2>
-    <ul>
-      <li>Your account data and the content you create are stored on Google's servers through Firebase for as long as your account exists.</li>
-      <li>If you stop using the Application without deleting your account, your data stays stored until you delete the account or ask us to delete it.</li>
-      <li>Your league entry is stored with the week it belongs to and is removed when you delete your account. Reports you sent about other players are kept so they can be reviewed.</li>
-      <li>If you use the Application as a guest, your data is tied to that guest account. Delete the account in the Application before you uninstall it; after uninstalling, a guest account can no longer be matched to you.</li>
-      <li>Analytics, advertising and purchase records held by the providers listed above are kept according to their own policies.</li>
+    <ul class="also-list" aria-label="Also in the app">
+      <li><strong>Areas.</strong> Group related projects, like Reading and Courses into “Learning”, and start Flow on the whole area.</li>
+      <li><strong>Reminders you can act on.</strong> Complete a quest, snooze it an hour or move it to tomorrow straight from the notification.</li>
+      <li><strong>A morning summary.</strong> One notification at 8:00 with what the day holds.</li>
     </ul>
   </section>
 
-  <section id="delete-data">
-    <h2>Delete your data</h2>
-    <p>You can delete your account and associated data within the Application: open <strong>Profile</strong>, select <strong>Delete Account</strong> and confirm. This removes your quests and their pictures, skills, projects, lists, Flow sessions, XP history, league entries, profile and sign-in. It does not cancel an active App Store or Google Play subscription; cancel that in your store account.</p>
-    <p>If you cannot access the Application, or you would like data held by our analytics or subscription providers deleted, contact the Service Provider at <a href="mailto:{{ site.email }}">{{ site.email }}</a> and they will respond in a reasonable time.</p>
-    <p class="aside">Steps and details: <a href="{{ '/delete-account.html' | relative_url }}">Delete your account</a>.</p>
+  <section class="section" aria-labelledby="fit-title">
+    <div class="section-heading">
+      <div class="eyebrow">Is it for you?</div>
+      <h2 id="fit-title">Who RPG Tasks is for, and who it isn’t</h2>
+      <p>It is a personal app for one person’s goals. That makes it a good fit for some people and the wrong tool for others.</p>
+    </div>
+    <div class="plan-grid">
+      <article class="feature-card fit-yes">
+        <h3>A good fit if you</h3>
+        <ul>
+          <li>are learning something over months, like a language, coding or an instrument, and want to see the hours add up;</li>
+          <li>juggle work, study and fitness and want to know which one actually got your time;</li>
+          <li>like a focus timer that counts up and doesn’t tell you when to stop;</li>
+          <li>enjoy levels and XP, and want them tied to skills you name yourself.</li>
+        </ul>
+      </article>
+      <article class="feature-card fit-no">
+        <h3>Not the right tool if you</h3>
+        <ul>
+          <li>need shared projects or task assignment for a team: quests are personal;</li>
+          <li>want a classic Pomodoro with fixed 25-minute rounds and break cycles: Flow has no countdown;</li>
+          <li>want pets, gear to collect and party quests with friends: the only social feature is the weekly league;</li>
+          <li>need a web or desktop version: the app runs on iPhone and Android.</li>
+        </ul>
+      </article>
+    </div>
   </section>
 
-  <section id="your-rights">
-    <h2>Your Rights</h2>
-    <p>Depending on your location (including the EEA and UK), you may have the right to access, correct, or delete your personal data, to receive a copy of it, and to object to or withdraw consent for certain processing such as personalized advertising. You may also have the right to complain to your local data protection authority. To use these rights, contact the Service Provider at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  <section class="section gallery-section" aria-labelledby="gallery-title">
+    <div class="section-heading">
+      <div class="eyebrow">Inside the app</div>
+      <h2 id="gallery-title">See it before you install it</h2>
+    </div>
+    <div class="shots" tabindex="0" role="group" aria-label="App screenshots, scroll sideways">
+      <img src="{{ '/assets/img/shots/01-levels.webp' | relative_url }}" width="540" height="960" loading="lazy" alt="Character Skills screen: FullStack at level 12, Strength, Foreign Language and Marketing, each with an XP bar.">
+      <img src="{{ '/assets/img/shots/02-sessions.webp' | relative_url }}" width="540" height="960" loading="lazy" alt="Flow timer running on the MVP project with the FullStack skill selected.">
+      <img src="{{ '/assets/img/shots/03-calendar.webp' | relative_url }}" width="540" height="960" loading="lazy" alt="Activity calendar filtered by skill, with one day opened to show completed tasks and Flow time.">
+      <img src="{{ '/assets/img/shots/04-daily-tasks.webp' | relative_url }}" width="540" height="960" loading="lazy" alt="Quest list grouped by project, with completed quests below.">
+      <img src="{{ '/assets/img/shots/05-time.webp' | relative_url }}" width="540" height="960" loading="lazy" alt="Dashboard with focus time per project and a Flow activity chart for the last eight weeks.">
+      <img src="{{ '/assets/img/shots/06-skill-details.webp' | relative_url }}" width="540" height="960" loading="lazy" alt="Skill details for FullStack, listing active and completed quests.">
+      <img src="{{ '/assets/img/shots/07-goals.webp' | relative_url }}" width="540" height="960" loading="lazy" alt="Project view with active and completed quests.">
+      <img src="{{ '/assets/img/shots/08-notification.webp' | relative_url }}" width="540" height="960" loading="lazy" alt="A running Flow session controlled from a notification.">
+    </div>
   </section>
 
-  <section id="opt-out">
-    <h2>Opt-Out Rights</h2>
-    <p>You can stop all collection of information by the Application easily by uninstalling it, using the standard uninstall processes available on your mobile device or via the app marketplace. Uninstalling does not delete data already stored with your account; see "Delete your data" above.</p>
+  <section class="section" aria-labelledby="hero-title">
+    <div class="duo">
+      <article class="panel panel-league">
+        <div class="eyebrow">Hero level and weekly league</div>
+        <h2 id="hero-title">One hero, built from every skill.</h2>
+        <p>Choose an avatar and grow an overall Hero level across all your skills. With Premium you can join an optional weekly league of up to 30 players.</p>
+        <ul class="avatar-row" aria-hidden="true">
+          <li><img src="{{ '/assets/img/avatars/kurt.webp' | relative_url }}" alt="" width="128" height="128" loading="lazy"></li>
+          <li><img src="{{ '/assets/img/avatars/lina.webp' | relative_url }}" alt="" width="128" height="128" loading="lazy"></li>
+          <li><img src="{{ '/assets/img/avatars/arisa.webp' | relative_url }}" alt="" width="128" height="128" loading="lazy"></li>
+          <li><img src="{{ '/assets/img/avatars/pablo.webp' | relative_url }}" alt="" width="128" height="128" loading="lazy"></li>
+          <li><img src="{{ '/assets/img/avatars/mia.webp' | relative_url }}" alt="" width="128" height="128" loading="lazy"></li>
+          <li><img src="{{ '/assets/img/avatars/sun.webp' | relative_url }}" alt="" width="128" height="128" loading="lazy"></li>
+        </ul>
+        <ul class="check-list">
+          <li>Only unedited timer sessions count on the board.</li>
+          <li>You pick a nickname and choose which projects others can see.</li>
+          <li>You can hide yourself from leaderboards, and report or block any player.</li>
+        </ul>
+      </article>
+
+      <article class="panel panel-rust">
+        <div class="eyebrow">Skill rust</div>
+        <h2>Skills fade if you stop. Like the real ones.</h2>
+        <p>Skills you stop practising slowly rust: barely at first, more after a few weeks, and never everything you earned. Come back, and every XP you earn repays rust twice as fast.</p>
+        <svg class="rust-curve" viewBox="0 0 320 120" role="img" aria-label="Illustration: a skill’s XP holds steady, dips gradually while you are away, then climbs back quickly when you return.">
+          <path class="rust-grid" d="M0 100H320M0 60H320M0 20H320"/>
+          <path class="rust-line" d="M0 26 C40 26 70 26 100 30 C140 36 150 66 190 72 C205 74 210 74 216 74"/>
+          <path class="rust-return" d="M216 74 C240 60 262 30 320 20"/>
+          <circle class="rust-dot" cx="216" cy="74" r="5"/>
+          <text x="6" y="114">practising</text>
+          <text x="118" y="114">away</text>
+          <text x="232" y="114">back at it</text>
+        </svg>
+        <p class="panel-link"><a href="{{ '/blog/how-skill-rust-works/' | relative_url }}">How skill rust works →</a></p>
+      </article>
+    </div>
   </section>
 
-  <section id="children">
-    <h2>Children</h2>
-    <p>The Service Provider does not use the Application to knowingly solicit data from or market to children under the age of 13.</p>
-    <p>The Application does not address anyone under the age of 13. The Service Provider does not knowingly collect personally identifiable information from children under 13. If the Service Provider discovers that a child under 13 has provided personal information, it will be deleted immediately. If you are a parent or guardian and aware that your child has provided personal information, please contact the Service Provider (<a href="mailto:{{ site.email }}">{{ site.email }}</a>).</p>
+  <section class="section" aria-labelledby="plans-title">
+    <div class="section-heading">
+      <div class="eyebrow">Free and Premium</div>
+      <h2 id="plans-title">Start free</h2>
+      <p>The free version is a complete way to try the loop. Premium removes the limits.</p>
+    </div>
+    <div class="plan-grid">
+      <article class="feature-card">
+        <h3>Free</h3>
+        <ul>
+          <li>Quests, projects, recurring tasks and reminders.</li>
+          <li>Custom skills with levels and XP, up to a limited number of active skills.</li>
+          <li>A limited number of Flow sessions. Optional rewarded ads may let you earn extra sessions when available.</li>
+          <li>Stats, the activity calendar and your Hero level.</li>
+          <li>Includes ads.</li>
+        </ul>
+      </article>
+      <article class="feature-card plan-pro">
+        <h3>RPG Tasks Premium</h3>
+        <ul>
+          <li>Unlimited Flow sessions.</li>
+          <li>Unlimited active skills.</li>
+          <li>Quest subtasks.</li>
+          <li>Skill vault and project vault.</li>
+          <li>Your own dashboard layout.</li>
+          <li>The weekly Flow league.</li>
+          <li>No ads.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="plan-note">Premium is sold as a monthly or yearly subscription. Localized prices, renewal terms and any free trial are shown in the app before purchase. Purchases are handled by the App Store or Google Play. See the <a href="{{ '/terms.html' | relative_url }}">Terms of Service</a>.</p>
   </section>
 
-  <section id="security">
-    <h2>Security</h2>
-    <p>The Service Provider is concerned about safeguarding the confidentiality of your information, and provides physical, electronic, and procedural safeguards to protect the information it processes and maintains. Data is encrypted in transit. Access rules on the server let each signed-in player read and change only their own data; league boards are the exception described above.</p>
+  <section class="section" aria-labelledby="questions-title">
+    <div class="section-heading with-action">
+      <div>
+        <div class="eyebrow">Quick answers</div>
+        <h2 id="questions-title">Questions people ask first</h2>
+      </div>
+      <a class="button secondary" href="{{ '/faq.html' | relative_url }}">All questions</a>
+    </div>
+    <div class="qa-grid">
+      <article class="qa">
+        <h3>Is RPG Tasks free?</h3>
+        <p>Yes, it is free to download and use on iPhone and Android. The free version shows ads and limits Flow sessions and active skills; Premium removes both.</p>
+      </article>
+      <article class="qa">
+        <h3>How do you earn XP?</h3>
+        <p>Completing a quest earns XP, and a Flow focus session earns 30 XP per hour. The XP goes to the skill you chose, or is split across a project’s skills.</p>
+      </article>
+      <article class="qa">
+        <h3>Is it a Pomodoro timer?</h3>
+        <p>No. Flow counts up from zero until you stop it, with no fixed 25-minute rounds or break cycles.</p>
+      </article>
+      <article class="qa">
+        <h3>How is it different from Habitica?</h3>
+        <p>RPG Tasks is built around a focus timer and skills you define; Habitica is built around habits, pets and playing with friends. <a href="{{ '/blog/rpg-tasks-vs-habitica/' | relative_url }}">Read the comparison</a>.</p>
+      </article>
+    </div>
   </section>
 
-  <section id="changes">
-    <h2>Changes</h2>
-    <p>This Privacy Policy may be updated from time to time. The Service Provider will notify you of changes by updating this page. You are advised to consult this Privacy Policy regularly; continued use is deemed approval of all changes.</p>
-    <p>This privacy policy is effective as of 2026-12-12</p>
+  {% if site.posts.size > 0 %}
+  <section class="section" aria-labelledby="blog-title">
+    <div class="section-heading with-action">
+      <div>
+        <div class="eyebrow">From the blog</div>
+        <h2 id="blog-title">How it works, and what’s new</h2>
+      </div>
+      <a class="button secondary" href="{{ '/blog/' | relative_url }}">All posts</a>
+    </div>
+    <div class="post-grid">
+      {% for post in site.posts limit: 3 %}
+        {% include post-card.html post=post %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="section" aria-labelledby="privacy-title">
+    <div class="trust-panel">
+      <div>
+        <div class="eyebrow">Your data</div>
+        <h2 id="privacy-title">Your quests are yours.</h2>
+      </div>
+      <div>
+        <ul>
+          <li>You keep ownership of what you create: quests, projects, skills and notes.</li>
+          <li>Account data is used to run the app’s features and is not sold.</li>
+          <li>The free version shows ads through AdMob. In the EEA, the UK and Switzerland you choose whether your data is used for personalized ads before any are shown.</li>
+          <li>Premium subscribers do not see ads.</li>
+          <li>Usage analytics record actions and counts, such as “a quest was completed”. They are not designed to carry the text of your quests or notes, or your pictures.</li>
+          <li>You can delete your account and its data from inside the app.</li>
+        </ul>
+        <p><a href="{{ '/privacy.html' | relative_url }}">Read the full Privacy Policy</a> · <a href="{{ '/delete-account.html' | relative_url }}">How deletion works</a></p>
+      </div>
+    </div>
   </section>
 
-  <section id="consent">
-    <h2>Your Consent</h2>
-    <p>By using the Application, you consent to the processing of your information as set forth in this Privacy Policy, now and as amended.</p>
+  <section class="cta" aria-labelledby="cta-title">
+    <img src="{{ '/assets/img/logo.webp' | relative_url }}" alt="" width="72" height="72" loading="lazy">
+    <h2 id="cta-title">Your next level is one quest away.</h2>
+    <p>Free to start on iPhone and Android.</p>
+    {% include store-buttons.html center=true %}
   </section>
 
-  <section id="contact">
-    <h2>Contact Us</h2>
-    <p>If you have any questions regarding privacy while using the Application, please contact the Service Provider via email at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
-    <p class="aside">See also: <a href="{{ '/terms.html' | relative_url }}">Terms of Service</a> · <a href="{{ '/support.html' | relative_url }}">Support</a></p>
-  </section>
+  <p class="page-updated">Page updated <time datetime="{{ page.updated | date: '%Y-%m-%d' }}">{{ page.updated | date: '%-d %B %Y' }}</time>.</p>
 </main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "RPG Tasks: Focus Timer & XP",
+  "operatingSystem": "iOS, Android",
+  "applicationCategory": "ProductivityApplication",
+  "description": {{ site.one_liner | strip_newlines | jsonify }},
+  "url": "{{ '/' | absolute_url }}",
+  "image": "{{ '/assets/img/icon-192.png' | absolute_url }}",
+  "author": { "@type": "Person", "name": {{ site.author | jsonify }} },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "installUrl": [{{ site.app_store_url | jsonify }}, {{ site.play_store_url | jsonify }}]
+}
+</script>

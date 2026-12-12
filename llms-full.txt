@@ -6,7 +6,7 @@ layout: null
 > {{ site.one_liner }}
 
 Updated: {{ site.time | date: '%-d %B %Y' }}
-Overview page: {{ '/app.html' | absolute_url }}
+Overview page: {{ '/' | absolute_url }}
 App Store: {{ site.app_store_url }}
 Google Play: {{ site.play_store_url }}
 Developer: {{ site.author }}
