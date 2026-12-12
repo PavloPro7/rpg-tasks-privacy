@@ -32,6 +32,8 @@ Not everything fades at the same pace in real life, so not everything does in th
 
 That matches how it tends to go off the screen: fitness leaves quickly when you stop training, while your hands remember a guitar for years. You pick the type when you set up a skill.
 
+Want numbers? The [skill rust calculator]({{ '/tools/skill-rust/' | relative_url }}) shows how much a skill has rusted after any break, with the same formula the app uses.
+
 ## Winning it back
 
 Here is the part that makes rust fair: **XP you earn in a rusty skill repays the rust twice as fast.**

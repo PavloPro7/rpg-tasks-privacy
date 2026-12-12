@@ -1,0 +1,195 @@
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign r = site.data.rust[lang] -%}
+<section class="tool" id="calculator" aria-labelledby="calc-title">
+  <h2 id="calc-title" class="visually-hidden">{{ include.title }}</h2>
+  <form class="tool-controls" onsubmit="return false">
+    <div class="field">
+      <label for="rust-skill">{{ r.step_skill }}</label>
+      <select id="rust-skill">
+        {%- assign kind_order = "knowledge,body,language,motor" | split: "," -%}
+        {%- for kind in kind_order %}
+        <optgroup label="{{ r.kinds[kind] }}">
+          {%- for skill in r.skills[kind] %}
+          <option value="{{ kind }}"{% if kind == 'knowledge' and forloop.first %} selected{% endif %}>{{ skill }}</option>
+          {%- endfor %}
+        </optgroup>
+        {%- endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="rust-days">{{ r.step_days }}</label>
+      <div class="days-row">
+        <input id="rust-days" type="range" min="0" max="365" step="1" value="30">
+        <input id="rust-days-n" type="number" min="0" max="3650" step="1" value="30" inputmode="numeric" aria-label="{{ r.step_days }}">
+      </div>
+      <div class="chips">
+        {%- for p in r.presets %}
+        <button type="button" class="chip" data-days="{{ p.days }}">{{ p.label }}</button>
+        {%- endfor %}
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="rust-xp">{{ r.step_xp }}</label>
+      <input id="rust-xp" type="number" min="0" max="10000000" step="10" value="1000" inputmode="numeric">
+      <p class="hint">{{ r.xp_hint }}</p>
+    </div>
+  </form>
+
+  <div class="tool-result">
+    <p class="result-label">{{ r.result_label }}</p>
+    <p class="result-number"><span id="rust-pct">33%</span> <span class="result-word">{{ r.rusted }}</span></p>
+    <div id="rust-lines" aria-live="polite">
+      <noscript><p>{{ r.noscript }}</p></noscript>
+    </div>
+    <figure class="rust-chart">
+      <figcaption>{{ r.chart_title }}</figcaption>
+      <div id="rust-chart" class="chart-box"></div>
+    </figure>
+  </div>
+</section>
+
+<script type="application/json" id="rust-strings">{{ r | jsonify }}</script>
+<script>
+(function () {
+  // The app's model (lib/models/skill_rust.dart):
+  // rust share = maxLossShare * d^2 / (d^2 + halfLossDays^2)
+  var PROFILES = {
+    knowledge: { half: 30, max: 2 / 3 },
+    body: { half: 21, max: 2 / 3 },
+    language: { half: 60, max: 1 / 2 },
+    motor: { half: 120, max: 1 / 3 }
+  };
+  var FLOW_XP_PER_HOUR = 30;
+  var LANG = document.documentElement.lang || 'en';
+  var S = JSON.parse(document.getElementById('rust-strings').textContent);
+
+  var skillEl = document.getElementById('rust-skill');
+  var daysEl = document.getElementById('rust-days');
+  var daysNumEl = document.getElementById('rust-days-n');
+  var xpEl = document.getElementById('rust-xp');
+  var pctEl = document.getElementById('rust-pct');
+  var linesEl = document.getElementById('rust-lines');
+  var chartEl = document.getElementById('rust-chart');
+  var chips = document.querySelectorAll('.tool .chip');
+
+  function rustShare(kind, days) {
+    var p = PROFILES[kind];
+    if (days <= 0) return 0;
+    var d2 = days * days;
+    return p.max * d2 / (d2 + p.half * p.half);
+  }
+  function fmtInt(n) { return Math.round(n).toLocaleString(LANG); }
+  function fmtPct(x, digits) {
+    return (x * 100).toLocaleString(LANG, { maximumFractionDigits: digits, minimumFractionDigits: 0 }) + (LANG === 'de' ? ' %' : '%');
+  }
+  function fill(text, map) {
+    return text.replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; });
+  }
+  function el(tag, attrs, text) {
+    var n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  // ---- chart geometry
+  var W = 560, H = 250, L = 44, R = 14, T = 14, B = 34;
+  var X_MAX = 365;
+  function x(d) { return L + (W - L - R) * Math.min(d, X_MAX) / X_MAX; }
+  function y(share) { return T + (H - T - B) * (1 - share); }
+
+  function drawChart(kind, days) {
+    var p = PROFILES[kind];
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': fill(S.chart_alt, { kind: S.kinds[kind] }) });
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (v) {
+      svg.appendChild(el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'c-grid' }));
+      svg.appendChild(el('text', { x: L - 8, y: y(v) + 4, class: 'c-tick', 'text-anchor': 'end' }, fmtPct(v, 0)));
+    });
+    [0, 90, 180, 270, 365].forEach(function (d) {
+      svg.appendChild(el('text', { x: x(d), y: H - B + 18, class: 'c-tick', 'text-anchor': d === 0 ? 'start' : (d === 365 ? 'end' : 'middle') }, String(d)));
+    });
+    svg.appendChild(el('text', { x: (L + W - R) / 2, y: H - 2, class: 'c-axis', 'text-anchor': 'middle' }, S.chart_x));
+    var floor = 1 - p.max;
+    svg.appendChild(el('line', { x1: L, x2: W - R, y1: y(floor), y2: y(floor), class: 'c-floor' }));
+    svg.appendChild(el('text', { x: W - R, y: y(floor) + 16, class: 'c-floor-label', 'text-anchor': 'end' }, S.chart_floor + ' (' + fmtPct(floor, 0) + ')'));
+    var pts = [];
+    for (var d = 0; d <= X_MAX; d += 1) pts.push(x(d).toFixed(1) + ',' + y(1 - rustShare(kind, d)).toFixed(1));
+    svg.appendChild(el('polyline', { points: pts.join(' '), class: 'c-line' }));
+    var shown = 1 - rustShare(kind, days);
+    var mx = x(days), my = y(shown);
+    svg.appendChild(el('line', { x1: mx, x2: mx, y1: my, y2: H - B, class: 'c-drop' }));
+    svg.appendChild(el('circle', { cx: mx, cy: my, r: 6, class: 'c-dot' }));
+    // hover layer
+    var cross = el('line', { y1: T, y2: H - B, class: 'c-cross', visibility: 'hidden' });
+    var hdot = el('circle', { r: 5, class: 'c-hover-dot', visibility: 'hidden' });
+    var tipBg = el('rect', { rx: 6, ry: 6, height: 24, class: 'c-tip-bg', visibility: 'hidden' });
+    var tip = el('text', { class: 'c-tip', visibility: 'hidden' });
+    svg.appendChild(cross); svg.appendChild(hdot); svg.appendChild(tipBg); svg.appendChild(tip);
+    var hit = el('rect', { x: L, y: T, width: W - L - R, height: H - T - B, fill: 'transparent' });
+    svg.appendChild(hit);
+    function show(evt) {
+      var box = svg.getBoundingClientRect();
+      var px = (evt.clientX - box.left) / box.width * W;
+      var d = Math.round(Math.max(0, Math.min(1, (px - L) / (W - L - R))) * X_MAX);
+      var s = 1 - rustShare(kind, d);
+      var cx = x(d), cy = y(s);
+      cross.setAttribute('x1', cx); cross.setAttribute('x2', cx);
+      hdot.setAttribute('cx', cx); hdot.setAttribute('cy', cy);
+      tip.textContent = fill(S.chart_tip, { day: d, shown: fmtPct(s, 0) });
+      var tw = tip.getComputedTextLength() + 16;
+      var tx = Math.max(L, Math.min(W - R - tw, cx - tw / 2));
+      var ty = Math.max(T, cy - 36);
+      tipBg.setAttribute('x', tx); tipBg.setAttribute('y', ty); tipBg.setAttribute('width', tw);
+      tip.setAttribute('x', tx + 8); tip.setAttribute('y', ty + 16);
+      [cross, hdot, tipBg, tip].forEach(function (n) { n.setAttribute('visibility', 'visible'); });
+    }
+    function hide() { [cross, hdot, tipBg, tip].forEach(function (n) { n.setAttribute('visibility', 'hidden'); }); }
+    hit.addEventListener('pointermove', show);
+    hit.addEventListener('pointerdown', show);
+    hit.addEventListener('pointerleave', hide);
+    chartEl.textContent = '';
+    chartEl.appendChild(svg);
+  }
+
+  function render() {
+    var kind = skillEl.value;
+    var skill = skillEl.options[skillEl.selectedIndex].text;
+    var days = Math.max(0, Math.min(3650, parseInt(daysNumEl.value, 10) || 0));
+    var earned = Math.max(0, parseFloat(xpEl.value));
+    var p = PROFILES[kind];
+    var share = rustShare(kind, days);
+    pctEl.textContent = fmtPct(share, share < 0.1 ? 1 : 0);
+    var lines = [];
+    if (days <= 0) lines.push(S.none);
+    lines.push(fill(S.line_type, { skill: skill, kind: S.kinds[kind], half: p.half, max: fmtPct(p.max, 0) }));
+    if (earned > 0 && days > 0) {
+      var rust = Math.round(earned * share);
+      lines.push(fill(S.line_xp, { shown: fmtInt(earned - rust), earned: fmtInt(earned), rust: fmtInt(rust) }));
+      if (rust > 0) {
+        var hours = rust / FLOW_XP_PER_HOUR;
+        if (hours < 1) {
+          lines.push(fill(S.line_back, { rust: fmtInt(rust), hours: S.less_hour }));
+        } else {
+          var h = Math.round(hours);
+          lines.push(fill(S.line_back, { rust: fmtInt(rust), hours: fmtInt(h) + ' ' + (h === 1 ? S.hour_unit : S.hours_unit) }));
+        }
+      }
+    }
+    linesEl.textContent = '';
+    lines.forEach(function (t) { var n = document.createElement('p'); n.textContent = t; linesEl.appendChild(n); });
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(parseInt(c.dataset.days, 10) === days)); });
+    drawChart(kind, days);
+  }
+
+  daysEl.addEventListener('input', function () { daysNumEl.value = daysEl.value; render(); });
+  daysNumEl.addEventListener('input', function () { daysEl.value = Math.min(365, parseInt(daysNumEl.value, 10) || 0); render(); });
+  skillEl.addEventListener('change', render);
+  xpEl.addEventListener('input', render);
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { daysEl.value = c.dataset.days; daysNumEl.value = c.dataset.days; render(); });
+  });
+  render();
+})();
+</script>

@@ -13,6 +13,10 @@ RPG Tasks is a mobile app made by {{ site.author }}. Tasks are called quests, th
 - [Questions and answers]({{ '/faq.html' | absolute_url }}): price, XP, the Flow timer, the weekly league, languages, privacy
 - [Everything on one page, as plain text]({{ '/llms-full.txt' | absolute_url }})
 
+## Free tool
+
+- [Skill rust calculator]({{ '/tools/skill-rust/' | absolute_url }}): how much of a skill's XP has rusted after a break, with the app's real formula (a game model, not science)
+
 ## Get the app
 
 - [App Store (iPhone)]({{ site.app_store_url }})
@@ -22,9 +26,16 @@ RPG Tasks is a mobile app made by {{ site.author }}. Tasks are called quests, th
 
 {% for post in site.posts %}- [{{ post.title }}]({{ post.url | absolute_url }}): {{ post.description | strip_newlines }}
 {% endfor %}
+## Deutsch
+
+- [Startseite]({{ '/de/' | absolute_url }}): {{ site.one_liner_de }}
+- [RPG Tasks oder Habitica?]({{ '/de/blog/rpg-tasks-vs-habitica/' | absolute_url }}): ehrlicher Vergleich mit Entscheidungshelfer
+- [Skill-Rost-Rechner]({{ '/de/tools/skill-rust/' | absolute_url }})
+
 ## Help and legal
 
 - [Support]({{ '/support.html' | absolute_url }}): purchases, subscriptions, reminders, the league, contact
 - [Privacy Policy]({{ '/privacy.html' | absolute_url }})
 - [Terms of Service]({{ '/terms.html' | absolute_url }})
 - [Delete your account]({{ '/delete-account.html' | absolute_url }})
+- [Legal notice]({{ '/legal-notice.html' | absolute_url }}) / [Impressum]({{ '/impressum.html' | absolute_url }})

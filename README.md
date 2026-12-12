@@ -27,6 +27,12 @@ not at the policy: store listings and the app must point to
 | `support.html` | `/support.html` | Support |
 | `terms.html` | `/terms.html` | Terms of Service (EULA link in the store listings) |
 | `delete-account.html` | `/delete-account.html` | How to delete an account |
+| `tools/skill-rust/index.html` | `/tools/skill-rust/` | Skill rust calculator (free tool) |
+| `legal-notice.html` | `/legal-notice.html` | Legal notice, English |
+| `impressum.html` | `/impressum.html` | Impressum, German (§ 5 DDG) |
+| `de/index.html` | `/de/` | German start page |
+| `de/blog/rpg-tasks-vs-habitica.md` | `/de/blog/rpg-tasks-vs-habitica/` | German version of the Habitica comparison |
+| `de/tools/skill-rust/index.html` | `/de/tools/skill-rust/` | German skill rust calculator |
 | `404.html` | | "Page not found" |
 | `feed.xml`, `sitemap.xml`, `robots.txt` | | Generated for feed readers and search engines |
 | `llms.txt`, `llms-full.txt` | `/llms.txt`, `/llms-full.txt` | A plain-text map and summary of the site for AI assistants; they list new posts and FAQ entries by themselves |
@@ -41,6 +47,11 @@ Shared parts:
 - `assets/fonts/`: Outfit and Inter (SIL Open Font License, see the `OFL-*.txt` files)
 - `_data/faq.yml`: the questions and answers (one place for the FAQ page, its
   structured data and `llms-full.txt`)
+- `_data/i18n.yml`: navigation, footer and post texts in English and German
+- `_data/rust.yml`, `_includes/rust-calculator.html`: texts and code of the
+  skill rust calculator
+- `_data/chooser.yml`, `_includes/chooser.html`: the "RPG Tasks or Habitica"
+  chooser used in the comparison post
 - `_config.yml`: site name, the one-sentence description (`one_liner`),
   addresses, store links, support email, search-engine verification codes
 
@@ -81,6 +92,57 @@ Notes:
 
 You can also add a post from the GitHub website or the GitHub mobile app:
 open `_posts/`, choose **Add file → Create new file**.
+
+## German pages
+
+A page is German when its top block says `lang: de`. Navigation, footer and
+dates then switch to German (texts in `_data/i18n.yml`).
+
+Pages that exist in both languages name each other, and that is what creates
+the `hreflang` tags and makes the EN / DE switch in the navigation jump to the
+same page in the other language:
+
+```yaml
+translations:
+  en: /tools/skill-rust/
+  de: /de/tools/skill-rust/
+```
+
+Put the same block in both files. A page without it gets no `hreflang`, and
+the switch leads to the other language's start page.
+
+The German sentence that says what the app is lives in `_config.yml` as
+`one_liner_de`. Keep it identical on every German page and profile.
+
+German store screenshots are in `assets/img/shots/de/`.
+
+## Impressum
+
+`impressum.html` (German) and `legal-notice.html` (English) print the name,
+address and email from `_config.yml`. To add a phone number or a VAT ID, fill
+in `impressum: phone:` and `impressum: vat_id:` there; an empty value prints
+no line. Both pages are linked in the footer of every page.
+
+## Skill rust calculator
+
+`/tools/skill-rust/` uses the same numbers as `lib/models/skill_rust.dart` in
+the app. If the model changes in the app, update three places: `PROFILES` in
+`_includes/rust-calculator.html`, the two tables in each calculator page
+(English and German), and the formula line in `llms-full.txt`. Also change the
+"Model as in app version" note at the bottom of both pages.
+
+## Store links and tracking
+
+Every store button and store link on the site uses `app_store_link` and
+`play_store_link` from `_config.yml`:
+
+- App Store: `?ct=website`. Apple only shows a campaign in App Analytics when
+  the link also has your provider ID, so add `&pt=YOUR_ID` there.
+- Google Play: `&utm_source=rpgtasks.com`, visible in Play Console under
+  Store analysis.
+
+`app_store_url` and `play_store_url` stay clean; they are used in `llms.txt`
+and in structured data.
 
 ## Hero screenshots and store badges
 
@@ -163,7 +225,7 @@ Then open <http://localhost:4000/>.
 
 - Update `privacy.html` and `terms.html` whenever the app starts collecting or
   using data differently, and change the effective date.
-- Update the Free and Premium lists in `index.html`, the answers in
+- Update the Free and Premium lists in `index.html` and `de/index.html`, the answers in
   `_data/faq.yml` and the plain-text summary in `llms-full.txt` when limits,
   XP rules or plans change.
 - Re-check competitor facts in comparison posts every few months.

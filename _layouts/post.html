@@ -2,18 +2,21 @@
 layout: default
 ---
 {%- assign words = content | strip_html | number_of_words -%}
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == 'de' %}{% assign liner = site.one_liner_de %}{% else %}{% assign liner = site.one_liner %}{% endif -%}
 <main id="main">
   <div class="blog-layout post-layout">
     <article class="post">
       <header class="post-header">
-        <p class="crumb"><a href="{{ '/blog/' | relative_url }}">← Blog</a></p>
+        <p class="crumb"><a href="{{ '/blog/' | relative_url }}">{{ t.post.back }}</a></p>
         <div class="post-meta">
           {%- if page.tag %}<span class="tag">{{ page.tag }}</span>{% endif -%}
-          <time datetime="{{ page.date | date_to_xmlschema }}">Published {{ page.date | date: '%-d %B %Y' }}</time>
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ t.post.published }} {{ page.date | date: t.post.date_format }}</time>
           {%- if page.last_modified_at %}
-          <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">Updated {{ page.last_modified_at | date: '%-d %B %Y' }}</time>
+          <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ t.post.updated }} {{ page.last_modified_at | date: t.post.date_format }}</time>
           {%- endif %}
-          <span>{{ words | divided_by: 200 | plus: 1 }} min read</span>
+          <span>{{ words | divided_by: 200 | plus: 1 }} {{ t.post.min_read }}</span>
         </div>
         <h1>{{ page.title }}</h1>
         {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
@@ -25,8 +28,8 @@ layout: default
 
       <section class="post-cta" aria-labelledby="post-cta-title">
         <div>
-          <h2 id="post-cta-title">Try it on your own goals</h2>
-          <p>RPG Tasks is free to start on iPhone and Android.</p>
+          <h2 id="post-cta-title">{{ t.post.cta_title }}</h2>
+          <p>{{ t.post.cta_text }}</p>
         </div>
         {% include store-buttons.html %}
       </section>
@@ -34,43 +37,43 @@ layout: default
       <nav class="post-nav" aria-label="More posts">
         {% if page.previous %}
         <a class="post-nav-link" href="{{ page.previous.url | relative_url }}">
-          <span>Earlier</span>
+          <span>{{ t.post.earlier }}</span>
           <strong>{{ page.previous.title }}</strong>
         </a>
         {% else %}<span></span>{% endif %}
         {% if page.next %}
         <a class="post-nav-link next" href="{{ page.next.url | relative_url }}">
-          <span>Later</span>
+          <span>{{ t.post.later }}</span>
           <strong>{{ page.next.title }}</strong>
         </a>
         {% endif %}
       </nav>
     </article>
 
-    <aside class="blog-side" aria-label="More from the blog">
+    <aside class="blog-side" aria-label="{{ t.post.side_label }}">
       <section class="side-card side-app">
         <img src="{{ '/assets/img/logo.webp' | relative_url }}" alt="" width="56" height="56">
         <h2>RPG Tasks</h2>
-        <p>{{ site.one_liner }}</p>
-        <a class="button" href="{{ '/' | relative_url }}">See the app</a>
-        <p class="side-stores"><a href="{{ site.app_store_url }}" rel="external">App Store</a> · <a href="{{ site.play_store_url }}" rel="external">Google Play</a></p>
+        <p>{{ liner }}</p>
+        <a class="button" href="{{ t.home | relative_url }}">{{ t.post.see_app }}</a>
+        <p class="side-stores"><a href="{{ site.app_store_link }}" rel="external">App Store</a> · <a href="{{ site.play_store_link }}" rel="external">Google Play</a></p>
       </section>
 
       <section class="side-card">
-        <h2>More posts</h2>
+        <h2>{{ t.post.more }}</h2>
         <ul class="side-posts">
           {% assign shown = 0 %}
           {% for post in site.posts %}
             {% if post.url != page.url and shown < 4 %}
             <li>
               <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d %b %Y' }}</time>
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: t.post.date_short }}</time>
             </li>
             {% assign shown = shown | plus: 1 %}
             {% endif %}
           {% endfor %}
         </ul>
-        <p><a href="{{ '/blog/' | relative_url }}">All posts →</a></p>
+        <p><a href="{{ '/blog/' | relative_url }}">{{ t.post.all }}</a></p>
       </section>
     </aside>
   </div>

@@ -21,7 +21,8 @@ Contact: {{ site.email }}
 - Activity calendar: filter by skill to see the days with quests and focus time for it.
 - Stats: focus time by day, week or month, compared across projects.
 - Hero level: an overall level built from every skill.
-- Skill rust: skills that are not practised slowly lose XP, never all of it, and recover twice as fast on return. Four skill types rust at different speeds: Body fastest, Knowledge at a normal pace, Language slowly, Motor slowest.
+- Skill rust: skills that are not practised slowly lose XP, never all of it, and recover twice as fast on return. Four skill types rust at different speeds: Body fastest, Knowledge at a normal pace, Language slowly, Motor slowest. This is a game model, not science.
+- Skill rust formula: rust share = max share × d² ÷ (d² + h²), where d is days without earning XP in the skill. Body: h = 21 days, max two thirds. Knowledge: h = 30 days, max two thirds. Language: h = 60 days, max half. Motor: h = 120 days, max one third. Calculator: {{ '/tools/skill-rust/' | absolute_url }}
 - Weekly league (optional, Premium): up to 30 players ranked by Flow time from Monday to Monday (UTC). Only timer sessions count.
 - Areas: group related projects and start Flow on a whole area.
 - Reminders: at a quest's time, plus a morning summary at 8:00, with actions in the notification.

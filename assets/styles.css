@@ -1450,7 +1450,7 @@ button:focus-visible,
   }
 
   .blog-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .blog-side {
@@ -1654,4 +1654,413 @@ button:focus-visible,
   .qa-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Language switch, legal address ---------- */
+
+.site-nav .nav-links {
+  margin-left: auto;
+}
+
+.lang-switch {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(28, 20, 40, 0.7);
+}
+
+.lang-switch a {
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.lang-switch a:hover {
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
+.lang-switch a[aria-current="true"] {
+  background: var(--card-2);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.legal-shell address {
+  font-style: normal;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .site-nav {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-nav .nav-links {
+    order: 3;
+    margin-left: 0;
+  }
+}
+
+/* ---------- Skill rust calculator ---------- */
+
+.tool-hero {
+  padding-bottom: 28px;
+}
+
+.tool {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 40px;
+}
+
+.tool-controls,
+.tool-result {
+  padding: clamp(22px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.tool-result {
+  background: linear-gradient(150deg, #24163e 0%, var(--card) 60%);
+}
+
+.field + .field {
+  margin-top: 24px;
+}
+
+.field > label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.tool select,
+.tool input[type="number"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+}
+
+.tool select:focus-visible,
+.tool input:focus-visible,
+.chip:focus-visible {
+  outline: 3px solid rgba(169, 135, 255, 0.7);
+  outline-offset: 2px;
+}
+
+.days-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  gap: 12px;
+  align-items: center;
+}
+
+.tool input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.chip {
+  padding: 7px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.chip:hover,
+.chip[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.result-label {
+  margin: 0;
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.result-number {
+  margin: 6px 0 14px;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: clamp(3rem, 9vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.result-word {
+  color: var(--muted);
+  font-size: 0.36em;
+  font-weight: 600;
+}
+
+#rust-lines p {
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.rust-chart {
+  margin: 22px 0 0;
+}
+
+.rust-chart figcaption {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.chart-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+}
+
+.c-grid { stroke: var(--line); stroke-width: 1; }
+.c-tick, .c-axis { fill: var(--muted); font: 500 11px var(--body); }
+.c-floor { stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.c-floor-label { fill: var(--muted); font: 500 11px var(--body); }
+.c-line { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.c-drop { stroke: var(--line-strong); stroke-width: 1; }
+.c-dot { fill: var(--primary); stroke: var(--card); stroke-width: 2; }
+.c-cross { stroke: var(--muted); stroke-width: 1; }
+.c-hover-dot { fill: var(--text); stroke: var(--card); stroke-width: 2; }
+.c-tip-bg { fill: var(--page); stroke: var(--line-strong); }
+.c-tip { fill: var(--text); font: 600 12px var(--body); }
+
+.tool-notes {
+  max-width: 860px;
+  padding-bottom: 40px;
+}
+
+.tool-notes > section {
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+
+.tool-notes h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  line-height: 1.2;
+}
+
+.tool-notes h2 + p {
+  margin-top: 0;
+}
+
+.tool-notes p + h2 {
+  margin-top: 28px;
+}
+
+.tool-notes .notice-card {
+  padding: 24px 26px;
+  border: 1px solid rgba(255, 197, 51, 0.4);
+  border-radius: 20px;
+  background: rgba(255, 197, 51, 0.07);
+}
+
+.notice-card p {
+  margin-bottom: 0;
+}
+
+.formula {
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 1.15rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table thead th {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.data-table tbody th {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.data-table tbody th span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+.tool-end p {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.tool-notes .page-updated {
+  text-align: left;
+}
+
+@media (max-width: 860px) {
+  .tool {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Chooser in the comparison post ---------- */
+
+.chooser {
+  margin: 1.6em 0 2em;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--card);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.chooser-title {
+  margin: 0 0 14px !important;
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.chooser-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.chooser-col {
+  margin: 0;
+  padding: 14px 16px 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  min-width: 0;
+}
+
+.chooser-col legend {
+  padding: 0 6px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.chooser-col label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 7px 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chooser-col input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+}
+
+.chooser-result {
+  margin: 16px 0 0 !important;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .chooser-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Long words (German) ---------- */
+
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+html[lang="de"] h1,
+html[lang="de"] h2,
+html[lang="de"] h3,
+html[lang="de"] .feature-card,
+html[lang="de"] .qa,
+html[lang="de"] .chooser,
+html[lang="de"] .prose td {
+  hyphens: auto;
+}
+
+.post {
+  min-width: 0;
 }

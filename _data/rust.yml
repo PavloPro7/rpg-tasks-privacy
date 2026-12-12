@@ -1,0 +1,83 @@
+# Texts for the skill rust calculator (/tools/skill-rust/ and /de/tools/skill-rust/).
+# The numbers of the model itself live in _includes/rust-calculator.html and
+# mirror lib/models/skill_rust.dart in the app.
+
+en:
+  step_skill: "1. Pick a skill"
+  step_days: "2. Days without practice"
+  step_xp: "3. XP earned in this skill"
+  xp_hint: "Optional. Change it to your own number."
+  kinds:
+    knowledge: "Knowledge"
+    body: "Body"
+    language: "Language"
+    motor: "Motor"
+  skills:
+    knowledge: ["Programming", "Studying"]
+    body: ["Gym", "Yoga", "Running"]
+    language: ["English", "Spanish"]
+    motor: ["Guitar", "Cooking", "Driving"]
+  presets:
+    - { days: 7, label: "1 week" }
+    - { days: 30, label: "1 month" }
+    - { days: 90, label: "3 months" }
+    - { days: 180, label: "6 months" }
+    - { days: 365, label: "1 year" }
+  days_unit: "days"
+  day_unit: "day"
+  result_label: "Result"
+  rusted: "rusted"
+  none: "No rust yet. The clock starts when you stop earning XP in the skill."
+  line_type: "{skill} is a {kind} skill: half of the possible rust arrives after {half} days, and rust can never take more than {max} of what you earned."
+  line_xp: "Shown XP: {shown} of {earned}. Rust: −{rust} XP."
+  line_back: "Earn {rust} XP in this skill to clear the rust. That is about {hours} of Flow at 30 XP per hour."
+  line_back_small: "Earn {rust} XP in this skill to clear the rust."
+  hours_unit: "hours"
+  hour_unit: "hour"
+  less_hour: "less than an hour"
+  chart_title: "Share of earned XP still shown"
+  chart_x: "days without practice"
+  chart_floor: "floor: rust stops here"
+  chart_tip: "Day {day}: {shown} shown"
+  chart_alt: "Line chart: the share of earned XP that a {kind} skill still shows over a year without practice. It barely drops at first, falls fastest after a few weeks and flattens above a floor."
+  noscript: "The calculator needs JavaScript. The table below shows the same model for common breaks."
+
+de:
+  step_skill: "1. Wähle einen Skill"
+  step_days: "2. Tage ohne Übung"
+  step_xp: "3. Verdiente XP in diesem Skill"
+  xp_hint: "Optional. Trag deine eigene Zahl ein."
+  kinds:
+    knowledge: "Wissen"
+    body: "Körper"
+    language: "Sprache"
+    motor: "Motorik"
+  skills:
+    knowledge: ["Programmieren", "Lernen"]
+    body: ["Gym", "Yoga", "Laufen"]
+    language: ["Englisch", "Spanisch"]
+    motor: ["Gitarre", "Kochen", "Autofahren"]
+  presets:
+    - { days: 7, label: "1 Woche" }
+    - { days: 30, label: "1 Monat" }
+    - { days: 90, label: "3 Monate" }
+    - { days: 180, label: "6 Monate" }
+    - { days: 365, label: "1 Jahr" }
+  days_unit: "Tage"
+  day_unit: "Tag"
+  result_label: "Ergebnis"
+  rusted: "eingerostet"
+  none: "Noch kein Rost. Die Uhr läuft erst, wenn du in dem Skill keine XP mehr verdienst."
+  line_type: "{skill} ist ein Skill vom Typ {kind}: Nach {half} Tagen ist die Hälfte des möglichen Rosts da, und Rost kann nie mehr als {max} deiner verdienten XP nehmen."
+  line_xp: "Angezeigte XP: {shown} von {earned}. Rost: −{rust} XP."
+  line_back: "Verdiene {rust} XP in diesem Skill, dann ist der Rost weg. Das sind etwa {hours} Flow bei 30 XP pro Stunde."
+  line_back_small: "Verdiene {rust} XP in diesem Skill, dann ist der Rost weg."
+  hours_unit: "Stunden"
+  hour_unit: "Stunde"
+  less_hour: "weniger als eine Stunde"
+  chart_title: "Anteil der verdienten XP, der noch angezeigt wird"
+  chart_x: "Tage ohne Übung"
+  chart_floor: "Untergrenze: hier endet der Rost"
+  chart_tip: "Tag {day}: {shown} angezeigt"
+  chart_alt: "Liniendiagramm: der Anteil der verdienten XP, den ein Skill vom Typ {kind} über ein Jahr ohne Übung noch anzeigt. Anfangs sinkt er kaum, nach einigen Wochen am schnellsten, dann flacht er über einer Untergrenze ab."
+  noscript: "Der Rechner braucht JavaScript. Die Tabelle unten zeigt dasselbe Modell für übliche Pausen."

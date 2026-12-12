@@ -56,7 +56,7 @@
     Skill rust is a slow loss of XP in a skill you have stopped practising.
     It is barely noticeable at first, grows after a few weeks and never takes
     everything you earned; when you come back, the XP you earn repays rust
-    twice as fast. <a href="/blog/how-skill-rust-works/">How skill rust works</a>.
+    twice as fast. <a href="/tools/skill-rust/">Skill rust calculator</a>.
 
 - id: how-does-the-weekly-league-work
   q: "How does the weekly league work?"

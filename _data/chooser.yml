@@ -1,0 +1,49 @@
+# Texts for the "RPG Tasks or Habitica" chooser used in the comparison post.
+
+en:
+  title: "Tick what sounds like you"
+  habitica_title: "Habitica is the better pick if…"
+  rpg_title: "RPG Tasks is the better pick if…"
+  habitica:
+    - "I keep going when other people are counting on me."
+    - "Collecting pets, gear and rewards is the fun part for me."
+    - "Most of what I track is small daily habits."
+    - "I want to use it in a browser as well as on my phone."
+    - "I do not want ads or limits in the free version."
+  rpg:
+    - "Most of my work is long and quiet: studying, practising, building."
+    - "I want to know how many hours went into each skill."
+    - "I want the focus timer inside my task app."
+    - "One project of mine needs several different skills."
+    - "Losing health for a missed day would put me off."
+  empty: "Tick the lines that fit you to see a result."
+  result_habitica: "Habitica fits you better ({h} to {r}). It is built for exactly these things."
+  result_rpg: "RPG Tasks fits you better ({r} to {h}). Your ticks are about time, focus and skills."
+  result_tie: "It is a tie ({h} to {r}). Both are free to try; some people use Habitica for habits and RPG Tasks for focused work."
+  link_habitica: "Go to habitica.com"
+  link_rpg: "See RPG Tasks"
+  rpg_url: "/"
+
+de:
+  title: "Kreuze an, was auf dich zutrifft"
+  habitica_title: "Habitica passt besser, wenn …"
+  rpg_title: "RPG Tasks passt besser, wenn …"
+  habitica:
+    - "Ich bleibe dran, wenn sich andere auf mich verlassen."
+    - "Haustiere, Ausrüstung und Belohnungen zu sammeln macht mir am meisten Spaß."
+    - "Ich tracke vor allem kleine tägliche Gewohnheiten."
+    - "Ich möchte es auch im Browser nutzen, nicht nur auf dem Handy."
+    - "Ich will in der Gratis-Version weder Werbung noch Limits."
+  rpg:
+    - "Meine Arbeit ist meist lang und still: lernen, üben, bauen."
+    - "Ich will wissen, wie viele Stunden in jedem Skill stecken."
+    - "Ich will den Fokus-Timer direkt in meiner Aufgaben-App."
+    - "Eines meiner Projekte braucht mehrere verschiedene Skills."
+    - "Lebenspunkte für einen verpassten Tag zu verlieren würde mich abschrecken."
+  empty: "Kreuze an, was zu dir passt, dann siehst du ein Ergebnis."
+  result_habitica: "Habitica passt besser zu dir ({h} zu {r}). Genau dafür ist es gebaut."
+  result_rpg: "RPG Tasks passt besser zu dir ({r} zu {h}). Bei dir geht es um Zeit, Fokus und Skills."
+  result_tie: "Unentschieden ({h} zu {r}). Beide kannst du kostenlos testen. Manche nutzen Habitica für Gewohnheiten und RPG Tasks für konzentrierte Arbeit."
+  link_habitica: "Zu habitica.com"
+  link_rpg: "RPG Tasks ansehen"
+  rpg_url: "/de/"

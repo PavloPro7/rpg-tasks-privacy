@@ -1,0 +1,49 @@
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign c = site.data.chooser[lang] -%}
+<div class="chooser" id="chooser">
+<p class="chooser-title">{{ c.title }}</p>
+<div class="chooser-cols">
+<fieldset class="chooser-col" data-side="h">
+<legend>{{ c.habitica_title }}</legend>
+{%- for line in c.habitica %}
+<label><input type="checkbox"> <span>{{ line }}</span></label>
+{%- endfor %}
+</fieldset>
+<fieldset class="chooser-col" data-side="r">
+<legend>{{ c.rpg_title }}</legend>
+{%- for line in c.rpg %}
+<label><input type="checkbox"> <span>{{ line }}</span></label>
+{%- endfor %}
+</fieldset>
+</div>
+<p class="chooser-result" id="chooser-result" aria-live="polite" hidden></p>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('chooser');
+  var out = document.getElementById('chooser-result');
+  var T = {{ c | jsonify }};
+  var rpgUrl = "{{ c.rpg_url | relative_url }}";
+  function count(side) { return root.querySelectorAll('[data-side="' + side + '"] input:checked').length; }
+  function update() {
+    var h = count('h'), r = count('r');
+    out.hidden = false;
+    out.textContent = '';
+    var text, link = null;
+    if (h + r === 0) { text = T.empty; }
+    else if (h > r) { text = T.result_habitica; link = ['https://habitica.com/', T.link_habitica, true]; }
+    else if (r > h) { text = T.result_rpg; link = [rpgUrl, T.link_rpg, false]; }
+    else { text = T.result_tie; }
+    out.appendChild(document.createTextNode(text.replace('{h}', h).replace('{r}', r)));
+    if (link) {
+      var a = document.createElement('a');
+      a.href = link[0]; a.textContent = link[1];
+      if (link[2]) a.rel = 'external';
+      out.appendChild(document.createTextNode(' '));
+      out.appendChild(a);
+    }
+  }
+  root.addEventListener('change', update);
+  update();
+})();
+</script>

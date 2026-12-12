@@ -1,0 +1,87 @@
+---
+layout: default
+nav: tools
+lang: de
+title: Skill-Rost-Rechner
+full_title: "Skill-Rost-Rechner: Wie stark rostet ein Skill in RPG Tasks ein?"
+description: "Wähle einen Skill und die Tage ohne Übung und sieh, wie viel seiner XP in RPG Tasks eingerostet ist. Mit der echten Rost-Formel der App. Ein Spielmodell, keine Wissenschaft."
+updated: 2026-12-13
+translations:
+  en: /tools/skill-rust/
+  de: /de/tools/skill-rust/
+---
+<main id="main">
+  <header class="page-hero tool-hero">
+    <div class="eyebrow">Kostenloses Tool</div>
+    <h1>Skill-Rost-Rechner</h1>
+    <p class="lead">Wähle einen Skill und wie lange du ihn nicht geübt hast. Der Rechner zeigt, wie viel seiner XP in RPG Tasks eingerostet ist, mit derselben Formel wie in der App.</p>
+  </header>
+
+  {% include rust-calculator.html title="Rechner" %}
+
+  <div class="tool-notes">
+    <section class="notice-card" id="keine-wissenschaft">
+      <h2>Ein Spielmodell, keine Wissenschaft</h2>
+      <p>Die Kurve und ihre Zahlen sind Design-Entscheidungen für RPG Tasks. Sie sorgen dafür, dass ein Level zeigt, woran du gerade dranbleibst, und nicht nur, was du irgendwann einmal getan hast. Sie messen nicht, wie Menschen vergessen. Echte Fähigkeiten lassen je nach Person, Skill und Lernweise ganz unterschiedlich nach. Nutze dieses Tool nicht, um dein tatsächliches Können einzuschätzen.</p>
+    </section>
+
+    <section id="tabelle">
+      <h2>Wie viel rostet nach einer Pause ein?</h2>
+      <p>Anteil der verdienten XP eines Skills, der von Rost bedeckt ist, je Skill-Typ, wenn du in dem Skill gar keine XP verdienst. Die letzte Spalte ist das Maximum, das Rost je nehmen kann.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th scope="col">Skill-Typ</th><th scope="col">1 Woche</th><th scope="col">1 Monat</th><th scope="col">3 Monate</th><th scope="col">6 Monate</th><th scope="col">1 Jahr</th><th scope="col">Höchstens</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Körper <span>Gym, Yoga, Laufen</span></th><td>6,7 %</td><td>44,7 %</td><td>63,2 %</td><td>65,8 %</td><td>66,4 %</td><td>66,7 %</td></tr>
+            <tr><th scope="row">Wissen <span>Programmieren, Lernen</span></th><td>3,4 %</td><td>33,3 %</td><td>60,0 %</td><td>64,9 %</td><td>66,2 %</td><td>66,7 %</td></tr>
+            <tr><th scope="row">Sprache <span>Englisch, Spanisch</span></th><td>0,7 %</td><td>10,0 %</td><td>34,6 %</td><td>45,0 %</td><td>48,7 %</td><td>50,0 %</td></tr>
+            <tr><th scope="row">Motorik <span>Gitarre, Kochen, Autofahren</span></th><td>0,1 %</td><td>2,0 %</td><td>12,0 %</td><td>23,1 %</td><td>30,1 %</td><td>33,3 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="aside">1 Monat zählt als 30 Tage, 3 Monate als 90, 6 Monate als 180 und 1 Jahr als 365.</p>
+    </section>
+
+    <section id="formel">
+      <h2>Mit welcher Formel berechnet RPG Tasks den Skill-Rost?</h2>
+      <p>Rost ist ein Anteil der XP, die du in einem Skill verdient hast. Nach <em>d</em> Tagen ohne neue XP in dem Skill beträgt dieser Anteil:</p>
+      <p class="formula">Rost-Anteil = Höchstanteil × d² ÷ (d² + h²)</p>
+      <p>Dabei ist <em>h</em> die Zahl der Tage, nach denen die Hälfte des möglichen Rosts da ist, und der <em>Höchstanteil</em> ist das Maximum, das Rost je nehmen kann. Beides hängt vom Skill-Typ ab, den du in der App gewählt hast:</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th scope="col">Skill-Typ</th><th scope="col">Halber Rost nach</th><th scope="col">Rost nimmt höchstens</th><th scope="col">Dir bleibt immer</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Körper</th><td>21 Tagen</td><td>zwei Drittel</td><td>ein Drittel</td></tr>
+            <tr><th scope="row">Wissen</th><td>30 Tagen</td><td>zwei Drittel</td><td>ein Drittel</td></tr>
+            <tr><th scope="row">Sprache</th><td>60 Tagen</td><td>die Hälfte</td><td>die Hälfte</td></tr>
+            <tr><th scope="row">Motorik</th><td>120 Tagen</td><td>ein Drittel</td><td>zwei Drittel</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Wegen der Quadrate hat die Kurve eine S-Form: in den ersten Tagen fast flach, um den Halbwert herum am steilsten und nahe der Grenze wieder flach. Ein Wochenende Pause kostet so gut wie nichts. Ein Jahr Pause kostet viel, aber nie alles.</p>
+    </section>
+
+    <section id="zurueck">
+      <h2>Wie holt man eingerostete XP zurück?</h2>
+      <p>Indem du in dem Skill wieder XP verdienst. Solange Rost übrig ist, baut jedes verdiente XP zusätzlich ein XP Rost ab. Die angezeigten XP steigen also doppelt so schnell wie sonst. Für 300 XP Rost brauchst du 300 XP neue Übung: Das sind 10 Stunden Flow bei 30 XP pro Stunde oder Quests im selben Wert.</p>
+      <p>Zwei weitere Regeln halten es fair. Verdiente XP werden nie gelöscht: Rost wird aus dem Datum deiner letzten Aktivität berechnet und nicht Tag für Tag abgezogen. Und die Grenze gilt für alles, was du je in dem Skill verdient hast. Viele Pausen können einen Skill also nicht unter seine Untergrenze drücken.</p>
+    </section>
+
+    <section id="fragen">
+      <h2>Verliert ein Skill Level, wenn er einrostet?</h2>
+      <p>Ja. Das Level richtet sich nach den angezeigten XP, also den verdienten XP minus Rost. Eine lange Pause kann deshalb Level kosten. Sobald du wieder übst, kommen sie doppelt so schnell zurück.</p>
+      <h2>Welchen Skill-Typ soll ich wählen?</h2>
+      <p>Wähle danach, wie sich der Skill bei dir verhält. Fitness lässt schnell nach, wenn das Training aufhört, deshalb rostet Körper am schnellsten. Wissen aus Büchern verblasst in normalem Tempo. Eine Sprache hält länger. Was die Hände können, etwa ein Instrument oder Autofahren, hält am längsten.</p>
+    </section>
+
+    <section class="tool-end">
+      <p>Das Modell stammt aus RPG Tasks, einer gamifizierten To-do-Liste mit Fokus-Timer, in der deine eigenen Skills XP sammeln. <a href="{{ '/de/' | relative_url }}">Sieh dir an, was RPG Tasks kann</a>.</p>
+    </section>
+
+    <p class="page-updated">Seite aktualisiert am <time datetime="{{ page.updated | date: '%Y-%m-%d' }}">{{ page.updated | date: '%-d.%-m.%Y' }}</time>. Modell wie in App-Version 1.7.6.</p>
+  </div>
+</main>

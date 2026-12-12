@@ -14,6 +14,12 @@ description: >-
   that turns finished tasks and focus time into XP for the real-life skills
   you choose.
 
+# The same sentence in German, for the pages under /de/.
+one_liner_de: >-
+  RPG Tasks ist eine gamifizierte To-do-Liste mit Fokus-Timer für iPhone und
+  Android: Erledigte Aufgaben und Fokuszeit werden zu XP für die Skills aus dem
+  echten Leben, die du selbst wählst.
+
 url: "https://rpgtasks.com"
 baseurl: ""
 lang: en
@@ -24,6 +30,22 @@ email: 03ppcv@gmail.com
 app_store_id: "6783837126"
 app_store_url: "https://apps.apple.com/app/rpg-tasks-focus-timer-xp/id6783837126"
 play_store_url: "https://play.google.com/store/apps/details?id=app.rpgtasks"
+
+# Store links used by every button and link on the site, with tracking.
+# App Store: Apple only reports a campaign (ct) in App Analytics when the link
+# also carries your provider ID: add "&pt=1234567" after ct=website. The ID is
+# in App Store Connect under Analytics, Acquisition, "Generate campaign link".
+# Google Play: utm_source shows up in Play Console under Store analysis.
+app_store_link: "https://apps.apple.com/app/rpg-tasks-focus-timer-xp/id6783837126?ct=website"
+play_store_link: "https://play.google.com/store/apps/details?id=app.rpgtasks&utm_source=rpgtasks.com"
+
+# Impressum / Legal notice (shown on /impressum.html and /legal-notice.html).
+# Fill in phone and vat_id between the quotes; an empty value prints no line.
+impressum:
+  street: "Glatzer Str. 29"
+  postal_city: "58511 Lüdenscheid"
+  phone: ""
+  vat_id: ""
 
 # Official store badges, loaded from Apple's and Google's own servers.
 # To host them yourself, download both files into assets/img/ and write the

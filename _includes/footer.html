@@ -1,29 +1,34 @@
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == 'de' %}{% assign liner = site.one_liner_de %}{% else %}{% assign liner = site.one_liner %}{% endif -%}
 <footer class="site-footer">
   <div class="footer-brand">
-    <a class="brand" href="{{ '/' | relative_url }}">
+    <a class="brand" href="{{ t.home | relative_url }}">
       <img class="brand-mark" src="{{ '/assets/img/logo.webp' | relative_url }}" alt="" width="36" height="36" loading="lazy">
       RPG Tasks
     </a>
-    <p>{{ site.one_liner }}</p>
+    <p>{{ liner }}</p>
   </div>
   <div class="footer-col">
-    <h2>App</h2>
-    <a href="{{ '/' | relative_url }}">Overview</a>
-    <a href="{{ site.app_store_url }}" rel="external">App Store</a>
-    <a href="{{ site.play_store_url }}" rel="external">Google Play</a>
+    <h2>{{ t.footer.app }}</h2>
+    <a href="{{ t.home | relative_url }}">{{ t.footer.overview }}</a>
+    <a href="{{ site.app_store_link }}" rel="external">App Store</a>
+    <a href="{{ site.play_store_link }}" rel="external">Google Play</a>
   </div>
   <div class="footer-col">
-    <h2>Read</h2>
-    <a href="{{ '/blog/' | relative_url }}">Blog</a>
-    <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+    <h2>{{ t.footer.read }}</h2>
+    <a href="{{ t.footer.tool_url | relative_url }}">{{ t.footer.tool }}</a>
+    <a href="{{ '/blog/' | relative_url }}">{{ t.footer.blog }}</a>
+    <a href="{{ '/feed.xml' | relative_url }}">{{ t.footer.rss }}</a>
   </div>
   <div class="footer-col">
-    <h2>Help and legal</h2>
-    <a href="{{ '/faq.html' | relative_url }}">Questions and answers</a>
-    <a href="{{ '/support.html' | relative_url }}">Support</a>
-    <a href="{{ '/privacy.html' | relative_url }}">Privacy Policy</a>
-    <a href="{{ '/terms.html' | relative_url }}">Terms of Service</a>
-    <a href="{{ '/delete-account.html' | relative_url }}">Delete your account</a>
+    <h2>{{ t.footer.help }}</h2>
+    <a href="{{ '/faq.html' | relative_url }}">{{ t.footer.faq }}</a>
+    <a href="{{ '/support.html' | relative_url }}">{{ t.footer.support }}</a>
+    <a href="{{ '/privacy.html' | relative_url }}">{{ t.footer.privacy }}</a>
+    <a href="{{ '/terms.html' | relative_url }}">{{ t.footer.terms }}</a>
+    <a href="{{ '/delete-account.html' | relative_url }}">{{ t.footer.delete }}</a>
+    <a href="{{ t.footer.legal_url | relative_url }}">{{ t.footer.legal }}</a>
   </div>
-  <p class="footer-note">© {{ site.time | date: '%Y' }} {{ site.author }}. Apple, the Apple logo and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  <p class="footer-note">© {{ site.time | date: '%Y' }} {{ site.author }}. {% if t.footer.note != '' %}{{ t.footer.note }} {% endif %}{{ t.footer.trademarks }}</p>
 </footer>

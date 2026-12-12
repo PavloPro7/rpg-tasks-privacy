@@ -1,0 +1,86 @@
+---
+layout: default
+nav: tools
+title: Skill rust calculator
+full_title: "Skill rust calculator: how much does a skill fade in RPG Tasks?"
+description: "Pick a skill and the number of days without practice, and see how much of its XP has rusted in RPG Tasks. Uses the app's real rust formula. It is a game model, not science."
+updated: 2026-12-13
+translations:
+  en: /tools/skill-rust/
+  de: /de/tools/skill-rust/
+---
+<main id="main">
+  <header class="page-hero tool-hero">
+    <div class="eyebrow">Free tool</div>
+    <h1>Skill rust calculator</h1>
+    <p class="lead">Pick a skill and how long you have been away from it. The calculator shows how much of its XP has rusted in RPG Tasks, using the same formula as the app.</p>
+  </header>
+
+  {% include rust-calculator.html title="Calculator" %}
+
+  <div class="tool-notes">
+    <section class="notice-card" id="not-science">
+      <h2>This is a game model, not science</h2>
+      <p>The curve and its numbers are design choices made for RPG Tasks, so that a level shows what you are keeping up with and not only what you did once. They are not a measurement of how people forget. Real skills fade differently for every person, skill and way of learning. Do not use this tool to judge your real ability.</p>
+    </section>
+
+    <section id="table">
+      <h2>How much rusts after a break?</h2>
+      <p>Share of a skill’s earned XP that is covered by rust, by skill type, if you earn no XP in it at all. The last column is the most rust can ever take.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th scope="col">Skill type</th><th scope="col">1 week</th><th scope="col">1 month</th><th scope="col">3 months</th><th scope="col">6 months</th><th scope="col">1 year</th><th scope="col">Most, ever</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Body <span>Gym, yoga, running</span></th><td>6.7%</td><td>44.7%</td><td>63.2%</td><td>65.8%</td><td>66.4%</td><td>66.7%</td></tr>
+            <tr><th scope="row">Knowledge <span>Programming, studying</span></th><td>3.4%</td><td>33.3%</td><td>60.0%</td><td>64.9%</td><td>66.2%</td><td>66.7%</td></tr>
+            <tr><th scope="row">Language <span>English, Spanish</span></th><td>0.7%</td><td>10.0%</td><td>34.6%</td><td>45.0%</td><td>48.7%</td><td>50.0%</td></tr>
+            <tr><th scope="row">Motor <span>Guitar, cooking, driving</span></th><td>0.1%</td><td>2.0%</td><td>12.0%</td><td>23.1%</td><td>30.1%</td><td>33.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="aside">1 month is counted as 30 days, 3 months as 90, 6 months as 180 and 1 year as 365.</p>
+    </section>
+
+    <section id="formula">
+      <h2>What formula does RPG Tasks use for skill rust?</h2>
+      <p>Rust is a share of the XP you earned in a skill. After <em>d</em> days without earning XP in it, that share is:</p>
+      <p class="formula">rust share = max share × d² ÷ (d² + h²)</p>
+      <p>Here <em>h</em> is the number of days after which half of the possible rust has arrived, and <em>max share</em> is the most rust can ever take. Both depend on the skill type you chose in the app:</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th scope="col">Skill type</th><th scope="col">Half of the rust after</th><th scope="col">Rust can take at most</th><th scope="col">You always keep</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Body</th><td>21 days</td><td>two thirds</td><td>one third</td></tr>
+            <tr><th scope="row">Knowledge</th><td>30 days</td><td>two thirds</td><td>one third</td></tr>
+            <tr><th scope="row">Language</th><td>60 days</td><td>half</td><td>half</td></tr>
+            <tr><th scope="row">Motor</th><td>120 days</td><td>one third</td><td>two thirds</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Because of the squares, the curve is S-shaped: almost flat in the first days, steepest around the half point, then flat again as it nears the limit. A weekend away costs close to nothing. A year away costs a lot, but never everything.</p>
+    </section>
+
+    <section id="comeback">
+      <h2>How do you get rusted XP back?</h2>
+      <p>By earning XP in the skill again. While any rust is left, every XP you earn also removes one XP of rust, so the XP the app shows rises twice as fast as usual. Clearing 300 XP of rust takes 300 XP of new practice, which is 10 hours of Flow at 30 XP per hour, or quests worth the same amount.</p>
+      <p>Two more rules keep it fair. The XP you earned is never deleted: rust is calculated from the date of your last activity, not subtracted day by day. And the limit applies to everything you ever earned in the skill, so taking many breaks cannot push a skill below its floor.</p>
+    </section>
+
+    <section id="questions">
+      <h2>Does a skill lose levels when it rusts?</h2>
+      <p>Yes. The level is based on the XP shown, which is earned XP minus rust, so a long break can cost levels. They come back at double speed once you practise again.</p>
+      <h2>Which skill type should I choose?</h2>
+      <p>Choose by how the skill behaves for you. Fitness goes quickly when training stops, so Body rusts fastest. What you learned from books fades at a normal pace. A language holds on longer. Things your hands know, like an instrument or driving, hold on longest.</p>
+    </section>
+
+    <section class="tool-end">
+      <p>RPG Tasks is the app this model comes from: a gamified to-do list and focus timer where your own skills earn XP. <a href="{{ '/' | relative_url }}">See what RPG Tasks does</a>.</p>
+    </section>
+
+    <p class="page-updated">Page updated <time datetime="{{ page.updated | date: '%Y-%m-%d' }}">{{ page.updated | date: '%-d %B %Y' }}</time>. Model as in app version 1.7.6.</p>
+  </div>
+</main>

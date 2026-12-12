@@ -1,13 +1,21 @@
-<nav class="site-nav" aria-label="Main navigation">
-  <a class="brand" href="{{ '/' | relative_url }}">
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign en_url = page.translations.en | default: '/' -%}
+{%- assign de_url = page.translations.de | default: '/de/' -%}
+<nav class="site-nav" aria-label="{{ t.nav_label }}">
+  <a class="brand" href="{{ t.home | relative_url }}">
     <img class="brand-mark" src="{{ '/assets/img/logo.webp' | relative_url }}" alt="" width="44" height="44">
     RPG Tasks
   </a>
   <ul class="nav-links">
-    <li><a href="{{ '/' | relative_url }}"{% if page.nav == 'overview' %} aria-current="page"{% endif %}>Overview</a></li>
-    <li><a href="{{ '/blog/' | relative_url }}"{% if page.nav == 'blog' %} aria-current="page"{% endif %}>Blog</a></li>
-    <li><a href="{{ '/support.html' | relative_url }}"{% if page.nav == 'support' %} aria-current="page"{% endif %}>Support</a></li>
-    <li><a href="{{ '/privacy.html' | relative_url }}"{% if page.nav == 'privacy' %} aria-current="page"{% endif %}>Privacy</a></li>
-    <li><a href="{{ '/terms.html' | relative_url }}"{% if page.nav == 'terms' %} aria-current="page"{% endif %}>Terms</a></li>
+    <li><a href="{{ t.home | relative_url }}"{% if page.nav == 'overview' %} aria-current="page"{% endif %}>{{ t.nav.overview }}</a></li>
+    <li><a href="{{ '/blog/' | relative_url }}"{% if lang != 'en' %} hreflang="en"{% endif %}{% if page.nav == 'blog' %} aria-current="page"{% endif %}>{{ t.nav.blog }}</a></li>
+    <li><a href="{{ '/support.html' | relative_url }}"{% if lang != 'en' %} hreflang="en"{% endif %}{% if page.nav == 'support' %} aria-current="page"{% endif %}>{{ t.nav.support }}</a></li>
+    <li><a href="{{ '/privacy.html' | relative_url }}"{% if lang != 'en' %} hreflang="en"{% endif %}{% if page.nav == 'privacy' %} aria-current="page"{% endif %}>{{ t.nav.privacy }}</a></li>
+    <li><a href="{{ '/terms.html' | relative_url }}"{% if lang != 'en' %} hreflang="en"{% endif %}{% if page.nav == 'terms' %} aria-current="page"{% endif %}>{{ t.nav.terms }}</a></li>
   </ul>
+  <div class="lang-switch" role="group" aria-label="{{ t.lang_label }}">
+    <a href="{{ en_url | relative_url }}" lang="en" hreflang="en"{% if lang == 'en' %} aria-current="true"{% endif %} title="English">EN</a>
+    <a href="{{ de_url | relative_url }}" lang="de" hreflang="de"{% if lang == 'de' %} aria-current="true"{% endif %} title="Deutsch">DE</a>
+  </div>
 </nav>

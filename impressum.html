@@ -1,0 +1,48 @@
+---
+layout: default
+nav: legal
+lang: de
+title: Impressum
+description: "Impressum der Website rpgtasks.com und der App RPG Tasks: Anbieter, Anschrift und Kontakt gemäß § 5 DDG."
+smart_banner: false
+translations:
+  en: /legal-notice.html
+  de: /impressum.html
+---
+<main id="main" class="legal-shell">
+  <header>
+    <div class="eyebrow">RPG Tasks · Rechtliches</div>
+    <h1>Impressum</h1>
+    <p class="summary">Anbieter dieser Website und der App RPG Tasks.</p>
+  </header>
+
+  <section id="anbieter">
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <address>
+      {{ site.author }}<br>
+      {{ site.impressum.street }}<br>
+      {{ site.impressum.postal_city }}<br>
+      Deutschland
+    </address>
+  </section>
+
+  <section id="kontakt">
+    <h2>Kontakt</h2>
+    <p>
+      E-Mail: <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      {%- if site.impressum.phone and site.impressum.phone != '' %}<br>
+      Telefon: <a href="tel:{{ site.impressum.phone | replace: ' ', '' }}">{{ site.impressum.phone }}</a>
+      {%- endif %}
+    </p>
+  </section>
+  {% if site.impressum.vat_id and site.impressum.vat_id != '' %}
+  <section id="umsatzsteuer">
+    <h2>Umsatzsteuer-ID</h2>
+    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: {{ site.impressum.vat_id }}</p>
+  </section>
+  {% endif %}
+  <section id="weitere">
+    <h2>Weitere Informationen</h2>
+    <p class="aside"><a href="{{ '/legal-notice.html' | relative_url }}" lang="en" hreflang="en">Legal notice in English</a> · <a href="{{ '/privacy.html' | relative_url }}" hreflang="en">Datenschutzerklärung (Englisch)</a> · <a href="{{ '/terms.html' | relative_url }}" hreflang="en">Nutzungsbedingungen (Englisch)</a></p>
+  </section>
+</main>
