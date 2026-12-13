@@ -294,10 +294,17 @@ button:focus-visible,
   transform: translateY(-1px);
 }
 
-.store-badge img {
+/* Both badges get the same treatment and nothing else: no rounding, no box
+   shadow, no border from other rules. The soft shadow follows the badge
+   shape itself, so Apple's and Google's look alike. */
+.store-badges .store-badge img {
   display: block;
   width: auto;
   max-width: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 8px 16px rgba(4, 1, 10, 0.5));
 }
 
 .badge-apple {
@@ -828,7 +835,8 @@ button:focus-visible,
   text-align: center;
 }
 
-.cta img {
+/* Only the app icon: the store badges below it must stay untouched. */
+.cta > img {
   border-radius: 18px;
   box-shadow: 0 10px 30px rgba(169, 135, 255, 0.35);
 }
