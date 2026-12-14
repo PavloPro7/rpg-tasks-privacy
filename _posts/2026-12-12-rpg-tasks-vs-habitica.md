@@ -2,7 +2,7 @@
 title: "RPG Tasks vs Habitica: an honest chooser"
 description: "Both apps turn your to-do list into a role-playing game. Habitica is about habits, pets and friends; RPG Tasks is about focus time and skills. Tick what fits you and see which one to pick, including when Habitica is the better choice."
 date: 2026-12-12 13:00:00 +0100
-last_modified_at: 2026-12-13 01:00:00 +0100
+last_modified_at: 2026-12-14 10:00:00 +0100
 tag: Compare
 translations:
   en: /blog/rpg-tasks-vs-habitica/
@@ -72,3 +72,5 @@ Yes, and some people will be happiest that way: Habitica for daily habits with f
 - You want your study, training and project hours to add up to something you can read: **RPG Tasks**.
 
 Both are free to try, so the quickest test is one week with each.
+
+More apps, same format: [all comparisons]({{ '/compare/' | relative_url }}).

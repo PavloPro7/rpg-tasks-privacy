@@ -2072,3 +2072,148 @@ html[lang="de"] .prose td {
 .post {
   min-width: 0;
 }
+
+/* ---------- Guides: answers, compare, use cases, numbers ---------- */
+
+.guide-hero {
+  padding-bottom: 28px;
+}
+
+.guide-hero h1 {
+  max-width: 860px;
+  font-size: clamp(2rem, 5.2vw, 3.3rem);
+  line-height: 1.06;
+}
+
+.guide-body {
+  max-width: 760px;
+  padding-bottom: 24px;
+}
+
+/* The short answer that opens a guide page. */
+.prose .answer {
+  margin-bottom: 1.8em;
+  padding: 20px 24px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 18px 18px 0;
+  background: var(--card);
+  color: var(--text);
+  font-size: 1.12rem;
+  line-height: 1.65;
+}
+
+.guide-body table {
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-body th,
+.guide-body td {
+  min-width: 96px;
+}
+
+.guide-body .formula {
+  margin: 0 0 1.15em;
+  font-size: 1.05rem;
+}
+
+.guide-related {
+  max-width: 760px;
+  margin-bottom: 56px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.guide-related h2 {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-family: var(--body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guide-related ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.usecase-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.usecase-grid .tag,
+.guide-links .tag {
+  margin-bottom: 14px;
+}
+
+.usecase-grid h3 a,
+.guide-links h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.usecase-grid h3 a:hover,
+.guide-links h3 a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.guide-links {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.guide-links .feature-card {
+  padding: 22px;
+}
+
+.tool-notes .post-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-top: 16px;
+}
+
+/* The compare page uses the full page width so the table fits on a desktop. */
+.compare-notes {
+  max-width: none;
+}
+
+.compare-notes > section > h2,
+.compare-notes > section > p {
+  max-width: 860px;
+}
+
+.compare-table {
+  min-width: 940px;
+}
+
+.compare-table td {
+  min-width: 130px;
+}
+
+@media (max-width: 980px) {
+  .guide-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .usecase-grid,
+  .guide-links {
+    grid-template-columns: 1fr;
+  }
+
+  .prose .answer {
+    padding: 16px 18px;
+    font-size: 1.05rem;
+  }
+
+  /* Let table columns wrap to the phone's width. */
+  .guide-body th,
+  .guide-body td {
+    min-width: 0;
+    padding-right: 10px;
+  }
+}

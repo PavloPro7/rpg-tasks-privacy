@@ -13,6 +13,19 @@ RPG Tasks is a mobile app made by {{ site.author }}. Tasks are called quests, th
 - [Questions and answers]({{ '/faq.html' | absolute_url }}): price, XP, the Flow timer, the weekly league, languages, privacy
 - [Everything on one page, as plain text]({{ '/llms-full.txt' | absolute_url }})
 
+## Choosing an app
+
+- [Which app should I use? Direct answers]({{ '/answers/' | absolute_url }}): Habitica alternatives, timers that count up, hours per skill, and when another app fits better
+- [Compare RPG Tasks with Habitica, LifeUp, Forest and Do It Now]({{ '/compare/' | absolute_url }}): one table, with the cases where each other app is the better choice
+- [RPG Tasks in numbers]({{ '/numbers/' | absolute_url }}): XP per hour and per quest, the level table, skill rust and the weekly league rules
+
+## Use cases
+
+- [Track language-learning hours]({{ '/use-cases/language-learning/' | absolute_url }}): setup, weeks to each level, what a break costs
+- [Track study hours by subject]({{ '/use-cases/study-hours/' | absolute_url }}): subjects as skills, courses as projects
+- [Track instrument practice]({{ '/use-cases/instrument-practice/' | absolute_url }}): a practice log with levels
+- [Work, study and gym in one app]({{ '/use-cases/work-study-gym/' | absolute_url }}): see which part of your life got the hours
+
 ## Free tool
 
 - [Skill rust calculator]({{ '/tools/skill-rust/' | absolute_url }}): how much of a skill's XP has rusted after a break, with the app's real formula (a game model, not science)

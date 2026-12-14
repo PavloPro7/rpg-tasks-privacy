@@ -50,6 +50,41 @@ Contact: {{ site.email }}
 
 English, German, French, Spanish, Italian, Polish, Portuguese, Dutch, Ukrainian, Russian, Turkish, Arabic, Hindi, Japanese, Korean.
 
+## The numbers
+
+Full page: {{ '/numbers/' | absolute_url }}
+
+- Flow (focus timer): 30 XP per hour, 0.5 XP per minute.
+- Quests: 6 XP for each point of difficulty, from 6 XP (difficulty 1) to 30 XP (difficulty 5). Subtasks earn XP the same way.
+- A quest with its own skill inside a project that feeds several skills: 80% of the XP goes to the quest's skill, 20% is shared across the project's skills.
+- Levels: level 1 to 2 takes 100 XP; each next level takes 50 XP more. Total XP to reach level 5: 700. Level 10: 2,700 (90 hours of focus). Level 20: 10,450 (about 348 hours). Level 30: 23,200. Level 50: 63,700. There is no highest level.
+- Hero level: same table, counted from all XP ever earned in every skill plus bonus Hero XP. Rust does not lower it.
+- Weekly league: up to 30 players per group; one session counts at most 6 hours and one day at most 16 hours; first place earns the League winner badge, plus 150 Hero XP when 10 or more players took part.
+
+## Use cases
+
+- Language learning: one skill per language (type Language), Flow while studying. 30 minutes a day reaches level 10 in about 26 weeks. {{ '/use-cases/language-learning/' | absolute_url }}
+- Study hours by subject: subjects as skills (type Knowledge), courses as projects, a project can split XP between skills. {{ '/use-cases/study-hours/' | absolute_url }}
+- Instrument practice: the instrument as a Motor skill; 20 minutes a day is 70 XP a week. {{ '/use-cases/instrument-practice/' | absolute_url }}
+- Work, study and gym: areas and projects for each part of life; stats compare focus time per project by day, week or month. {{ '/use-cases/work-study-gym/' | absolute_url }}
+
+## Compared with other apps
+
+Full page: {{ '/compare/' | absolute_url }}. Facts about other apps come from their own sites and store listings, read between September and December 2026.
+
+- Habitica is the better choice for parties, shared quests, pets and gear, and it has a web version.
+- LifeUp (Android, one-time purchase) is the better choice for designing your own rewards, shop and rules.
+- Forest is the better choice when the problem is picking up the phone: it can block other apps during a session.
+- Do It Now is a task manager where tasks raise skills and characteristics.
+- RPG Tasks is the better choice when focus time and finished tasks should add up as XP in skills the user names, on iPhone or Android.
+
+## Which app should I use?
+
+{% for item in site.data.answers %}### {{ item.q }}
+
+{{ item.a | strip_html | strip_newlines }}
+
+{% endfor %}
 ## Questions and answers
 
 {% for item in site.data.faq %}### {{ item.q }}

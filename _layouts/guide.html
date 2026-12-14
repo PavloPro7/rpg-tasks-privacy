@@ -1,0 +1,62 @@
+---
+layout: default
+---
+{%- comment -%}
+  Layout for long-form pages written in Markdown outside the blog:
+  use cases (/use-cases/...) and the numbers page (/numbers/).
+  Top block fields: title, full_title, description, eyebrow, heading, lead,
+  parent_title + parent_url (the "back" link), updated, model_version (optional),
+  related (list of title + url).
+{%- endcomment -%}
+<main id="main">
+  <article class="guide">
+    <header class="page-hero guide-hero">
+      {%- if page.parent_url %}
+      <p class="crumb"><a href="{{ page.parent_url | relative_url }}">← {{ page.parent_title }}</a></p>
+      {%- endif %}
+      {%- if page.eyebrow %}
+      <div class="eyebrow">{{ page.eyebrow }}</div>
+      {%- endif %}
+      <h1>{{ page.heading | default: page.title }}</h1>
+      {%- if page.lead %}
+      <p class="lead">{{ page.lead }}</p>
+      {%- endif %}
+    </header>
+
+    <div class="prose guide-body">
+      {{ content }}
+    </div>
+
+    {%- if page.related %}
+    <nav class="guide-related" aria-labelledby="related-title">
+      <h2 id="related-title">Related pages</h2>
+      <ul>
+        {%- for item in page.related %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    {%- endif %}
+  </article>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">{{ page.cta_title | default: 'Try it on your own goals' }}</h2>
+    <p>RPG Tasks is free to start on iPhone and Android.</p>
+    {% include store-buttons.html center=true %}
+  </section>
+
+  <p class="page-updated">Page updated <time datetime="{{ page.updated | date: '%Y-%m-%d' }}">{{ page.updated | date: '%-d %B %Y' }}</time>.{% if page.model_version %} Numbers as in app version {{ page.model_version }}.{% endif %}</p>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.heading | default: page.title | jsonify }},
+  "description": {{ page.description | strip_html | strip_newlines | jsonify }},
+  "dateModified": "{{ page.updated | date: '%Y-%m-%d' }}",
+  "author": { "@type": "Person", "name": {{ site.author | jsonify }} },
+  "mainEntityOfPage": "{{ page.url | absolute_url }}",
+  "image": "{{ '/assets/img/social-preview.jpg' | absolute_url }}"
+}
+</script>

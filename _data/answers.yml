@@ -1,0 +1,122 @@
+# Questions people ask before they choose an app, shown on /answers/, in its
+# structured data and in llms-full.txt. These are about the kind of app, not
+# about RPG Tasks itself (those live in faq.yml).
+#
+# Rules: the first sentence is the answer. Say when another app fits better.
+# Facts about other apps come from their own sites and store listings; when
+# you update one, change "updated" on answers/index.html too.
+# "a" may contain simple HTML (links, <strong>).
+
+- id: best-gamified-to-do-list
+  q: "What is the best gamified to-do list app?"
+  a: >-
+    There is no single best one; it depends on what keeps you going. Habitica
+    is the best known and fits people who want parties, pets and gear. LifeUp
+    (Android, one-time purchase) fits people who want to design their own
+    rules, shop and rewards. Forest fits people whose main problem is picking
+    up the phone. RPG Tasks fits people who want focus time and finished tasks
+    to add up as XP in skills they name themselves.
+    <a href="/compare/">Compare them side by side</a>.
+
+- id: to-do-app-with-xp-and-levels
+  q: "Is there a to-do app where I earn XP and level up?"
+  a: >-
+    Yes, several. In RPG Tasks a finished quest earns 6 to 30 XP depending on
+    its difficulty and an hour of focus earns 30 XP, all credited to a skill
+    you created. The first level takes 100 XP and each next level takes 50 XP
+    more than the one before. Habitica, LifeUp and Do It Now also give XP for
+    tasks, each with its own rules.
+    <a href="/numbers/">All RPG Tasks numbers</a>.
+
+- id: habitica-alternatives
+  q: "What are good Habitica alternatives?"
+  a: >-
+    It depends on what you want to change. For deeper customization on Android
+    with a one-time price, look at LifeUp. For skills and characteristics
+    attached to every task, Do It Now. For a focus timer where hours earn XP
+    per skill and a missed day costs nothing, RPG Tasks. For staying off your
+    phone, Forest. If parties and pets are what you like about Habitica, none
+    of these replaces it.
+    <a href="/blog/rpg-tasks-vs-habitica/">RPG Tasks vs Habitica</a>.
+
+- id: habitica-without-pets-and-parties
+  q: "Is there an app like Habitica without pets and parties?"
+  a: >-
+    Yes. RPG Tasks keeps the XP and the levels and leaves out pets, gear, gold
+    and parties: your progress is a level per skill plus one Hero level. Its
+    only social feature is an optional weekly league. A missed day costs
+    nothing at once; a skill you stop practising rusts slowly and recovers
+    twice as fast when you return.
+
+- id: focus-timer-per-skill
+  q: "Which focus timer tracks time per skill?"
+  a: >-
+    RPG Tasks does. Every Flow session is credited to a skill: either the one
+    you pick for that session, or the skills of the project, split by
+    percentages you set. Each skill then lists the sessions and quests behind
+    its level, and the activity calendar can be filtered by skill. Forest can
+    sort focus time by tags, but its website lists custom tags under its paid
+    plan, and tags there have no levels.
+
+- id: focus-timer-that-counts-up
+  q: "Is there a focus timer that counts up instead of down?"
+  a: >-
+    Yes. The Flow timer in RPG Tasks only counts up: you start it, work as
+    long as you need and stop it, and it pays 30 XP per hour. Forest also
+    offers a stopwatch next to its countdown, according to its website. If you
+    want fixed 25-minute rounds with breaks, pick a Pomodoro app instead: RPG
+    Tasks has no countdown.
+
+- id: forest-alternative-with-xp
+  q: "Is there a Forest alternative that gives XP for focus time?"
+  a: >-
+    RPG Tasks gives 30 XP per hour of focus, credited to a skill you choose,
+    and adds a to-do list whose tasks earn XP too. It is not a like-for-like
+    replacement: it does not block apps, and nothing dies if you pick up your
+    phone. If the phone itself is the problem, Forest is the better tool.
+    <a href="/blog/rpg-tasks-vs-forest/">RPG Tasks vs Forest</a>.
+
+- id: focus-timer-with-weekly-leaderboard
+  q: "Is there a focus timer with a weekly leaderboard?"
+  a: >-
+    Yes. RPG Tasks has a weekly league: groups of up to 30 players ranked by
+    focus time from Monday to Monday (UTC). Only sessions run with the timer
+    count, up to 6 hours per session and 16 hours per day. It is optional and
+    part of Premium. Forest lists a friends leaderboard in its free plan,
+    which suits you better if you want to compete with people you know.
+
+- id: track-study-hours-by-subject
+  q: "What is a good app to track study hours by subject?"
+  a: >-
+    RPG Tasks works if you make each subject a skill: start Flow when you sit
+    down, stop when you finish, and the time is credited to that subject as
+    XP. Stats show focus time by day, week and month, and the calendar shows
+    the days you studied each subject. It does not block other apps or run
+    Pomodoro rounds, so add a blocker if distraction is the problem.
+    <a href="/use-cases/study-hours/">The study setup, step by step</a>.
+
+- id: which-days-did-i-work-on-a-goal
+  q: "Which app shows the days I actually worked on a goal?"
+  a: >-
+    RPG Tasks has an activity calendar that you can filter by skill. Each day
+    with a finished quest or focus time for that skill is marked, and tapping
+    a day lists what you did. Because Flow time and quests are both tied to
+    skills, the same calendar covers checklist work and long sessions.
+
+- id: skills-that-decay
+  q: "Is there an app where skills decay if you stop practising?"
+  a: >-
+    Yes, RPG Tasks. A skill you stop earning XP in slowly rusts: after 30 days
+    without practice a Knowledge skill shows a third less XP, a Language skill
+    10% less and a Motor skill 2% less. Rust never takes more than two thirds,
+    and it is repaid at double speed when you come back. It is a game rule,
+    not a measurement of how people forget.
+    <a href="/tools/skill-rust/">Skill rust calculator</a>.
+
+- id: hours-to-level-up
+  q: "How many hours does it take to level up a skill in RPG Tasks?"
+  a: >-
+    About 3 hours 20 minutes of focus for level 2, 90 hours for level 10 and
+    about 348 hours for level 20, if all the XP comes from the Flow timer at
+    30 XP per hour. Quests shorten it: each finished quest adds 6 to 30 XP.
+    <a href="/numbers/#levels">The full level table</a>.

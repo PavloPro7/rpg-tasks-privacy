@@ -28,6 +28,10 @@ not at the policy: store listings and the app must point to
 | `terms.html` | `/terms.html` | Terms of Service (EULA link in the store listings) |
 | `delete-account.html` | `/delete-account.html` | How to delete an account |
 | `tools/skill-rust/index.html` | `/tools/skill-rust/` | Skill rust calculator (free tool) |
+| `answers/index.html` | `/answers/` | "Which app should I use?": direct answers, built from `_data/answers.yml` |
+| `compare/index.html` | `/compare/` | Comparison table with other apps; lists every post tagged `Compare` |
+| `use-cases/index.html`, `use-cases/*.md` | `/use-cases/`, `/use-cases/<name>/` | One page per use case |
+| `numbers/index.md` | `/numbers/` | XP, level table, rust and league rules |
 | `legal-notice.html` | `/legal-notice.html` | Legal notice, English |
 | `impressum.html` | `/impressum.html` | Impressum, German (§ 5 DDG) |
 | `de/index.html` | `/de/` | German start page |
@@ -41,12 +45,16 @@ Shared parts:
 
 - `_layouts/default.html`: the page shell (head, navigation, footer)
 - `_layouts/post.html`: the blog post page
+- `_layouts/guide.html`: use-case pages and the numbers page (Markdown with a
+  short answer on top)
 - `_includes/`: navigation, footer, store buttons, post card
 - `assets/styles.css`: all styling, in the app's dark purple brand
 - `assets/img/`: icon, phone images, store screenshots, avatars, link preview
 - `assets/fonts/`: Outfit and Inter (SIL Open Font License, see the `OFL-*.txt` files)
 - `_data/faq.yml`: the questions and answers (one place for the FAQ page, its
   structured data and `llms-full.txt`)
+- `_data/answers.yml`: the questions on `/answers/` (also printed in
+  `llms-full.txt`)
 - `_data/i18n.yml`: navigation, footer and post texts in English and German
 - `_data/rust.yml`, `_includes/rust-calculator.html`: texts and code of the
   skill rust calculator
@@ -92,6 +100,30 @@ Notes:
 
 You can also add a post from the GitHub website or the GitHub mobile app:
 open `_posts/`, choose **Add file → Create new file**.
+
+## Answers, comparisons, use cases and numbers
+
+These pages exist so that search engines and AI assistants find a direct,
+checkable answer. Rules for all of them: the answer comes first, say when
+another app is the better choice, and never print a number that is not in the
+app's code or on the other app's own site.
+
+- **A new answer:** add an entry to `_data/answers.yml` (question as people
+  type it, answer in the first sentence) and change `updated:` in
+  `answers/index.html`.
+- **A new comparison:** write a post in `_posts/` with `tag: Compare`. It
+  appears on `/compare/` by itself. Add the app as a row in the table in
+  `compare/index.html`.
+- **A new use case:** copy one of the files in `use-cases/`, keep
+  `layout: guide` and set `permalink: /use-cases/<name>/`. The first paragraph
+  is the short answer and ends with `{: .answer}` on its own line. Add a card
+  for it in `use-cases/index.html` and a line in `llms.txt`.
+- **The numbers:** `/numbers/` and the use-case pages repeat values from the
+  app's code (`lib/models/skill.dart`, `skill_rust.dart`,
+  `lib/utils/league_config.dart`, quest XP in `lib/providers/app_state.dart`).
+  When one of them changes in the app, search the site for the old value and
+  update `numbers/index.md`, the use-case pages, `_data/answers.yml` and
+  `llms-full.txt`, then change "model_version" in their top blocks.
 
 ## German pages
 
@@ -228,5 +260,6 @@ Then open <http://localhost:4000/>.
 - Update the Free and Premium lists in `index.html` and `de/index.html`, the answers in
   `_data/faq.yml` and the plain-text summary in `llms-full.txt` when limits,
   XP rules or plans change.
-- Re-check competitor facts in comparison posts every few months.
+- Re-check competitor facts in comparison posts, `compare/index.html` and
+  `_data/answers.yml` every few months.
 - Keep the support mailbox in `_config.yml` active.

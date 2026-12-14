@@ -1,0 +1,121 @@
+---
+layout: default
+nav: guides
+title: "Compare RPG Tasks with other apps"
+full_title: "RPG Tasks vs Habitica, LifeUp, Forest and Do It Now: honest comparison"
+description: "RPG Tasks next to Habitica, LifeUp, Forest and Do It Now in one table: core idea, focus timer, what you earn, playing with others, platforms and price model, with the cases where each other app is the better choice."
+updated: 2026-12-14
+---
+<main id="main">
+  <header class="page-hero">
+    <div class="eyebrow">Compare</div>
+    <h1>RPG Tasks next to the alternatives</h1>
+    <p class="lead">Five apps that turn tasks or focus time into a game, in one table. Each has a case where it is the better choice, and the table says which.</p>
+  </header>
+
+  <div class="tool-notes compare-notes">
+    <section id="short-answer">
+      <h2>Which one should you pick?</h2>
+      <p><strong>Habitica</strong> if friends, parties and collecting keep you going. <strong>LifeUp</strong> if you want to design your own rewards and pay once, on Android. <strong>Forest</strong> if your problem is picking up the phone. <strong>Do It Now</strong> if you want a classic task manager with skills and characteristics attached. <strong>RPG Tasks</strong> if you want focus time and finished tasks to add up as XP in skills you name yourself, on iPhone or Android.</p>
+    </section>
+
+    <section id="table">
+      <h2>Side by side</h2>
+      <div class="table-scroll">
+        <table class="data-table compare-table">
+          <thead>
+            <tr><th scope="col">App</th><th scope="col">Core idea</th><th scope="col">Focus timer</th><th scope="col">What you earn</th><th scope="col">With others</th><th scope="col">Platforms</th><th scope="col">Price model</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">RPG Tasks</th>
+              <td>Tasks and focus time earn XP for skills you define</td>
+              <td>Built in, counts up, 30 XP per hour</td>
+              <td>A level per skill, a Hero level</td>
+              <td>Optional weekly league (Premium)</td>
+              <td>iPhone, Android</td>
+              <td>Free with ads and limits; subscription</td>
+            </tr>
+            <tr>
+              <th scope="row">Habitica</th>
+              <td>Habits, Dailies and To-Dos power an avatar</td>
+              <td>Not part of the task flow</td>
+              <td>Gold, XP, gear, pets, mounts</td>
+              <td>Parties, shared quests, challenges</td>
+              <td>iPhone, Android, web</td>
+              <td>Core features free; optional subscription</td>
+            </tr>
+            <tr>
+              <th scope="row">LifeUp</th>
+              <td>A sandbox: you design skills, rewards and rules</td>
+              <td>Pomodoro timer and focus sessions</td>
+              <td>XP per skill, coins, your own shop, loot boxes</td>
+              <td>“World” module with shared goals</td>
+              <td>Android</td>
+              <td>One-time purchase, no ads; free Lite version with ads</td>
+            </tr>
+            <tr>
+              <th scope="row">Forest</th>
+              <td>Stay off your phone and a tree grows; leave and it dies</td>
+              <td>Countdown and stopwatch, can block other apps</td>
+              <td>A forest of finished sessions, coins, tree species</td>
+              <td>Shared sessions, friends leaderboard</td>
+              <td>iPhone, iPad, Android, browser extensions</td>
+              <td>Free with occasional ads; subscription</td>
+            </tr>
+            <tr>
+              <th scope="row">Do It Now</th>
+              <td>A task manager where tasks raise skills and characteristics</td>
+              <td>None listed</td>
+              <td>Hero XP, skill and characteristic levels, gold for rewards</td>
+              <td>None listed</td>
+              <td>Android, iPhone</td>
+              <td>Free with ads; paid upgrade</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="aside">“None listed” means the app’s store listing does not mention the feature. It may still exist.</p>
+    </section>
+
+    <section id="when-another-app-wins">
+      <h2>When is another app the better choice?</h2>
+      <p><strong>You want accountability from people you know.</strong> Habitica’s parties and Forest’s shared sessions make your friends depend on you. RPG Tasks only has a leaderboard with other players.</p>
+      <p><strong>You want fixed Pomodoro rounds or a countdown.</strong> LifeUp and Forest have them. The Flow timer in RPG Tasks only counts up.</p>
+      <p><strong>You cannot stay off your phone.</strong> Forest blocks other apps during a session. RPG Tasks does not.</p>
+      <p><strong>You do not want a subscription.</strong> LifeUp is a one-time purchase, and Habitica’s task features are free.</p>
+      <p><strong>You need a browser or desktop version.</strong> Habitica works on the web and Forest has browser extensions. RPG Tasks runs on phones only.</p>
+      <p><strong>You want to collect things.</strong> Pets and gear in Habitica, tree species in Forest, items and loot boxes in LifeUp. In RPG Tasks the only reward is the level.</p>
+    </section>
+
+    <section id="when-rpg-tasks-wins">
+      <h2>When is RPG Tasks the better choice?</h2>
+      <p><strong>Your work is long sessions, not checkboxes.</strong> An hour of focus is 30 XP in the skill you practised, and the skill’s page shows the time behind its level.</p>
+      <p><strong>One project needs several skills.</strong> You can credit each session to a different skill inside the same project, or split XP by percentages.</p>
+      <p><strong>You want levels that show the present.</strong> Skills you stop practising slowly rust and recover twice as fast, so a level reflects what you keep up. <a href="{{ '/tools/skill-rust/' | relative_url }}">See the rust calculator</a>.</p>
+      <p><strong>You want tasks and timer in one place</strong>, on iPhone and Android with one account.</p>
+    </section>
+
+    <section id="full-comparisons">
+      <h2>Full comparisons</h2>
+      <div class="post-grid">
+        {% for post in site.posts %}{% if post.tag == 'Compare' %}
+          {% include post-card.html post=post %}
+        {% endif %}{% endfor %}
+      </div>
+    </section>
+
+    <section id="sources">
+      <h2>Where the facts come from</h2>
+      <p>This page is written by the maker of RPG Tasks. The RPG Tasks row comes from the app itself, version 1.7.6. The other rows come from each app’s own website and App Store or Google Play listing, read between September and December 2026. If something here is out of date, write to <a href="mailto:{{ site.email }}">{{ site.email }}</a> and it will be corrected.</p>
+    </section>
+
+    <p class="page-updated">Page updated <time datetime="{{ page.updated | date: '%Y-%m-%d' }}">{{ page.updated | date: '%-d %B %Y' }}</time>.</p>
+  </div>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">The quickest test is a week with it.</h2>
+    <p>RPG Tasks is free to start on iPhone and Android.</p>
+    {% include store-buttons.html center=true %}
+  </section>
+</main>
